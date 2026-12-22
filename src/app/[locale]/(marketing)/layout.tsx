@@ -16,6 +16,7 @@ import { WhatsAppButton } from '@/modules/whatsapp';
 import { SiteLoader } from '@/ui/SiteLoader';
 import { SITE_LOADER_BOOT } from '@/ui/siteLoaderShared';
 import { Container } from '@/ui/Container';
+import { getSiteUrl } from '@/core/config/site';
 
 interface Props {
   readonly children: ReactNode;
@@ -35,6 +36,8 @@ export default async function MarketingLayout({ children, params }: Props) {
     email: settings.contact.email,
     address: pickLocale(settings.contact.address, locale) || null,
     sameAs: settings.socialLinks.map((l) => l.url),
+    // logo: sitenin kendi marka ikonu (src/app/apple-icon.png, 512 px); Google en az 112 px raster ister
+    logoUrl: `${getSiteUrl().origin}/apple-icon.png`,
     locale,
   });
   const cookieTexts = settings.cookieBanner?.[locale] ?? settings.cookieBanner?.['tr'] ?? null;
