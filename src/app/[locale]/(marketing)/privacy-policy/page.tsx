@@ -17,7 +17,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params;
   const [page, tr, en] = await Promise.all([getLegalPage(KEY, locale), getLegalPage(KEY, 'tr'), getLegalPage(KEY, 'en')]);
   if (!page) return {};
-  return { title: page.title, alternates: buildAlternates(locale as Locale, { tr: tr ? '/privacy-policy' : null, en: en ? '/privacy-policy' : null }) };
+  return { title: page.title, description: page.description, alternates: buildAlternates(locale as Locale, { tr: tr ? '/privacy-policy' : null, en: en ? '/privacy-policy' : null }) };
 }
 
 /** Yasal sayfa: o dilde yayında değilse 404 (K-08); metin panelden, otomatik çeviri kapalı. */

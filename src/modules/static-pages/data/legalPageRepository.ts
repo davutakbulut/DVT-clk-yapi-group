@@ -6,6 +6,7 @@ import { createPublicClient } from '@/core/db/createPublicClient';
 import { appError, err, ok, type Result } from '@/core/errors/result';
 import { isLocalizedText, type LocalizedText } from '@/lib/localized';
 import { LEGAL_PAGE_KEYS, type LegalPageKey } from '../domain/legalPageKeys';
+import { legalDescription } from '../domain/legalDescription';
 export { LEGAL_PAGE_KEYS, type LegalPageKey };
 
 
@@ -27,11 +28,12 @@ async function fetchLegalPages(): Promise<Result<readonly LegalPageRow[]>> {
 export const getCachedLegalPages = reactCache(cached(fetchLegalPages, ['static-pages', 'legal'], { tags: [CACHE_TAGS.staticPages] })); // K-104: istek içinde tekil
 
 /** O dilde yayındaysa (K-07/K-08) sayfa; değilse null → 404. */
-export async function getLegalPage(key: LegalPageKey, locale: string): Promise<{ title: string; body: string; updatedAt: string } | null> {
+export async function getLegalPage(key: LegalPageKey, locale: string): Promise<{ title: string; body: string; description: string | undefined; updatedAt: string } | null> {
   const result = await getCachedLegalPages();
   if (!result.ok) return null;
   const row = result.data.find((r) => r.page_key === key);
   if (!row || !isVisibleIn(row, locale)) return null;
   const title = row.title[locale];
-  return title ? { title, body: row.body[locale] ?? '', updatedAt: row.updated_at } : null;
+  const body = row.body[locale] ?? '';
+  return title ? { title, body, description: legalDescription(body), updatedAt: row.updated_at } : null;
 }
