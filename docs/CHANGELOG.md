@@ -7,6 +7,16 @@ Format [Keep a Changelog](https://keepachangelog.com/tr/1.1.0/), sürümleme [Se
 
 ## [Yayınlanmadı]
 
+### SEO / GEO düzeltmeleri — 22 Aralık 2026
+- Site haritası 102 → 262 adres (ürünler, ürün kategorileri, konfigüratör); HTML site haritasına Ürünler ve Konfigüratör grupları
+- Ürün sayfalarında FAQPage ve teknik özellikler (additionalProperty) şeması; Organization şemasına logo; apple-touch-icon
+- Ana sayfa başlığı anahtar kelimeli ve panelden düzenlenir (Ayarlar → SEO); hero H1'de "detek" okuma hatası giderildi
+- Varsayılan paylaşım görseli 94 sayfaya bağlandı; kapaksız blog yazısı şemada da bu görseli kullanır
+- Yasal sayfalar kendi açıklamasıyla; proje kategori başlıkları hizmet sayfalarından ayrıldı; 50 karakteri aşan başlıklara site adı eklenmez
+- llms.txt: ziyaretçi sayfa adları (önceden panel adları: "Talepler", "Leads"), tüm ürünler ve kategoriler açıklamalarıyla
+- Ayrıntı sayfası görsellerinde alt metni yoksa içeriğin adı
+- Performans: panel çevirileri (~60 KB) ziyaretçi sayfalarından çıkarıldı; telefonda dikey mobil hero videosu; hero videoları yeniden sıkıştırıldı (masaüstü 6,8 → 2,3 MB, mobil 5,6 → 0,7 MB)
+
 ### Supabase'den çıkış: MariaDB, kendi giriş sistemimiz, dosyalar hosting'de (K-116) — 22 Aralık 2026'da canlıda
 - Neden: Supabase ücretsiz planının önbellekli çıkış kotası (ana sayfa videoları) aşıldı; veritabanı, giriş ve depolama 402 ile kapandı (ürün ayrıntıları boş, panel girişi ve şifre sıfırlama çalışmadı)
 - Veritabanı cPanel MariaDB 11.8: şema PostgreSQL envanterinden üretildi (91 tablo, 139 ilişki, tüm kurallar), 98 tetikleyici, 49 sunucu fonksiyonu TypeScript'te; sitenin sorguları PostgREST uyumlu bir motorla değişmeden çalışır, erişim kuralları (RLS) bu motorda
