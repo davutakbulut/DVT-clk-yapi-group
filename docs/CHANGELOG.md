@@ -17,7 +17,7 @@ Format [Keep a Changelog](https://keepachangelog.com/tr/1.1.0/), sürümleme [Se
 - Ayrıntı sayfası görsellerinde alt metni yoksa içeriğin adı
 - Ürün meta açıklamaları: 64 ürüne İngilizce SEO açıklaması, 4 sac ürününe ayrı Türkçe açıklama (migration 0008, ürün sahibi onayıyla)
 - Erişilebilirlik: çok satırlı başlıklarda sözcük yapışması ("Projedenmontaja") tüm sayfa başlıklarında düzeltildi; hizmet grup numarası ekran okuyucudan gizlendi
-- Performans: panel formları (30+ form ve sunucu eylemi) ziyaretçi sayfalarının paketinden çıktı (K-117, modülün admin.ts girişi); ana sayfa JavaScript'i 971 → 794 KB (gzip 298 → 246 KB)
+- Performans: panel formları (K-117, `admin.ts`) ve tek rotaya özgü gövde/formlar (K-118, `pages.ts`) her sayfanın paketinden çıktı; zod hiçbir sayfada yok. Ana sayfa JavaScript'i 971 → 499 KB (gzip 298 → 155 KB), hizmetler 979 → 483 KB, ürün sayfası 826 → 572 KB
 - Düzeltme: konfigürasyon yazdırma sayfasında bağlantı levhaları ve cıvatalar ham anahtar ("Engine.hall.bom.plates") olarak basılıyordu
 - Performans: panel çevirileri (~60 KB) ziyaretçi sayfalarından çıkarıldı; telefonda dikey mobil hero videosu; hero videoları yeniden sıkıştırıldı (masaüstü 6,8 → 2,3 MB, mobil 5,6 → 0,7 MB)
 
