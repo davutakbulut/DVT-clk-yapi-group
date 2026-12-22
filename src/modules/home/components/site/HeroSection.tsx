@@ -56,7 +56,8 @@ export async function HeroSection({ locale, siteName }: Props) {
         <div className="home-hero-copy hero-reveal">
           {eyebrow ? <p className="hero-kicker">{eyebrow}</p> : <p className="hero-kicker">{siteName}</p>}
           <h1 id="hero-title" className="home-hero-title">
-            {headline.split('\n').map((line, i) => (i === 0 ? line : <span key={i}><br />{line}</span>))}
+            {/* satırlar arasında gerçek boşluk: <br> erişilebilir adda boşluk sayılmıyor, ekran okuyucu ve arama motoru "de tek"i "detek" okuyordu */}
+            {headline.split('\n').map((line, i) => (i === 0 ? line : <span key={i}> <br />{line}</span>))}
           </h1>
           <p className="hero-lead">{lede}</p>
           <div className="home-hero-ctas">

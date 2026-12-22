@@ -19,7 +19,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params;
   const settings = await getPublicSettings();
   const description = pickLocale(settings.seoDescription, locale);
-  return { ...(description ? { description } : {}), alternates: buildAlternates(locale as Locale, { tr: '/', en: '/' }) };
+  const title = pickLocale(settings.seoHomeTitle, locale);
+  // absolute: başlık şablonu ("%s · CLK Yapı Group") eklenmez — ayar marka adını zaten içerir
+  return { ...(title ? { title: { absolute: title } } : {}), ...(description ? { description } : {}), alternates: buildAlternates(locale as Locale, { tr: '/', en: '/' }) };
 }
 
 // Bölüm sırası (K-111, 01-PUBLIC-PAGES): hero → ürün grubu şeridi → 01 malzeme → 02 uygulama → 03 neden çelik + süreç → 04 konfigüratör →

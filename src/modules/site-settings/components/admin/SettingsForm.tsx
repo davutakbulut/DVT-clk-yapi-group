@@ -63,6 +63,8 @@ export function SettingsForm({ settings, logos }: Props) {
         </div>
         {field('hoursTr', `${t('settings.workingHours')} (TR)`, settings.contact.workingHours?.['tr'] ?? '')}
         {field('hoursEn', `${t('settings.workingHours')} (EN)`, settings.contact.workingHours?.['en'] ?? '')}
+        {field('homeTitleTr', `${t('settings.homeTitle')} (TR)`, settings.seoHomeTitle?.['tr'] ?? '')}
+        {field('homeTitleEn', `${t('settings.homeTitle')} (EN)`, settings.seoHomeTitle?.['en'] ?? '')}
         {field('seoTr', `${t('settings.seoDescription')} (TR)`, settings.seoDescription?.['tr'] ?? '')}
         {field('seoEn', `${t('settings.seoDescription')} (EN)`, settings.seoDescription?.['en'] ?? '')}
         {field('developerName', t('settings.developerName'), settings.developer?.name ?? '')}

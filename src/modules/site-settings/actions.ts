@@ -33,6 +33,8 @@ const schema = z.object({
   logoMediaId: z.string().uuid().optional().or(z.literal('')),
   logoDarkMediaId: z.string().uuid().optional().or(z.literal('')),
   seoTr: optional,
+  homeTitleTr: optional,
+  homeTitleEn: optional,
   seoEn: optional,
 });
 
@@ -67,6 +69,7 @@ export async function saveSettings(_prev: ActionState, formData: FormData): Prom
     'contact.map_embed_url': extractMapEmbedUrl(v.mapEmbedUrl) ?? '',
     'contact.working_hours': localized(v.hoursTr, v.hoursEn),
     'seo.default_description': localized(v.seoTr, v.seoEn),
+    'seo.home_title': localized(v.homeTitleTr, v.homeTitleEn),
   };
   // Anahtar başına update (upsert değil): is_public/description referans verisinde kalır, yalnız değer değişir.
   for (const [key, value] of Object.entries(values)) {

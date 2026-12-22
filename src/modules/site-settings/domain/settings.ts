@@ -25,6 +25,7 @@ const schema = z.object({
   'contact.working_hours': localized,
   'social.links': z.array(z.object({ platform: z.string().min(1), url: z.string().url() })).catch([]),
   'seo.default_description': localized,
+  'seo.home_title': localized,
   'seo.default_og_media_id': text,
   'seo.verification': z.object({ google: z.string().optional(), bing: z.string().optional(), yandex: z.string().optional() }).catch({}),
   'cookie_banner': z.record(z.string(), z.object({ title: z.string(), body: z.string(), accept: z.string(), reject: z.string(), settings: z.string() })).nullable().catch(null),
@@ -90,6 +91,8 @@ export interface PublicSettings {
   };
   readonly socialLinks: readonly { readonly platform: string; readonly url: string }[];
   readonly seoDescription: LocalizedText | null;
+  /** Ana sayfa <title>; boşsa site adı. */
+  readonly seoHomeTitle: LocalizedText | null;
   readonly seoOgMediaId: string | null;
   readonly seoVerification: { readonly google?: string; readonly bing?: string; readonly yandex?: string };
   readonly cookieBanner: Readonly<Record<string, CookieBannerText>> | null;
@@ -119,6 +122,7 @@ export const DEFAULT_SETTINGS: PublicSettings = {
   contact: { phone: null, email: null, address: null, mapUrl: null, mapEmbedUrl: null, workingHours: null },
   socialLinks: [],
   seoDescription: null,
+  seoHomeTitle: null,
   seoOgMediaId: null,
   seoVerification: {},
   cookieBanner: null,
@@ -151,6 +155,7 @@ export function parseSettings(rows: readonly { readonly key: string; readonly va
     },
     socialLinks: s['social.links'],
     seoDescription: s['seo.default_description'],
+    seoHomeTitle: s['seo.home_title'],
     seoOgMediaId: s['seo.default_og_media_id'],
     seoVerification: s['seo.verification'],
     cookieBanner: s['cookie_banner'],

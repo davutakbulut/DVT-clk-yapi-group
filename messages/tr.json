@@ -305,6 +305,7 @@
       "logoDark": "Koyu zemin logosu",
       "noLogo": "Logo seçilmedi (kademe ikonu kullanılır)",
       "seoDescription": "Varsayılan meta açıklama",
+      "homeTitle": "Ana sayfa başlığı (title)",
       "socialMoved": "Sosyal medya bağlantıları ayrı sayfada yönetilir:",
       "developerName": "Geliştirici imzası (footer, meta, humans.txt)",
       "developerUrl": "Geliştirici bağlantısı (isteğe bağlı)",

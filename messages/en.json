@@ -305,6 +305,7 @@
       "logoDark": "Logo on dark",
       "noLogo": "No logo selected (brand mark is used)",
       "seoDescription": "Default meta description",
+      "homeTitle": "Home page title",
       "socialMoved": "Social links are managed on their own page:",
       "developerName": "Developer credit (footer, meta, humans.txt)",
       "developerUrl": "Developer link (optional)",
