@@ -15,6 +15,9 @@ const dir = args.find((a) => !a.startsWith('--'));
 const target = (args.find((a) => a.startsWith('--target=')) ?? '--target=main').slice(9);
 const replace = args.includes('--replace');
 const merge = args.includes('--merge');
+// --upsert: anahtarı olan satırı günceller, olmayanı ekler (geçiş anı farkı için); --only=a,b yalnız bu tablolar
+const upsert = args.includes('--upsert');
+const only = (args.find((a) => a.startsWith('--only=')) ?? '').slice(7).split(',').filter(Boolean);
 const url = { main: process.env.MYSQL_URL, test: process.env.MYSQL_TEST_URL }[target];
 if (!dir || !url) {
   console.error('Kullanım: import-backup.mjs backups/<zaman> [--target=main|test] [--replace] (MYSQL_URL / MYSQL_TEST_URL gerekli)');
@@ -62,6 +65,7 @@ const [colRows] = await db.query("SELECT table_name AS t, column_name AS c, is_n
 const live = {};
 for (const r of colRows) (live[r.t] ??= {})[r.c] = { nullable: r.n === 'YES', generated: /GENERATED/i.test(r.e) };
 
+if (only.length) for (const t of Object.keys(data)) if (!only.includes(t)) delete data[t];
 const skippedTables = Object.keys(data).filter((t) => !SCHEMA[t] || !live[t]);
 for (const t of skippedTables) {
   console.error(`${t}: şemada/hedefte yok, atlandı (${data[t].length} satır)`);
@@ -71,7 +75,7 @@ for (const t of skippedTables) {
 const tables = Object.keys(data);
 if (replace) {
   for (const t of tables) await db.query(`DELETE FROM \`${t}\``);
-} else if (!merge) {
+} else if (!merge && !upsert) {
   const full = [];
   for (const t of tables) {
     const [[{ n }]] = await db.query(`SELECT COUNT(*) AS n FROM \`${t}\``);
@@ -107,19 +111,20 @@ for (const t of tables) {
   if (dropped.length) console.error(`${t}: atlanan sütunlar: ${dropped.join(', ')}`);
   const colList = cols.map((c) => `\`${c}\``).join(', ');
   const tuple = `(${cols.map(() => '?').join(', ')})`;
+  const onDup = upsert ? ` ON DUPLICATE KEY UPDATE ${cols.map((c) => `\`${c}\` = VALUES(\`${c}\`)`).join(', ')}` : '';
   const values = (r) => cols.map((c) => convert(meta.cols[c], r[c], live[t][c]));
   let inserted = 0;
   await db.beginTransaction();
   for (let i = 0; i < rows.length; i += 200) {
     const batch = rows.slice(i, i + 200);
     try {
-      await db.query(`INSERT INTO \`${t}\` (${colList}) VALUES ${batch.map(() => tuple).join(', ')}`, batch.flatMap(values));
+      await db.query(`INSERT INTO \`${t}\` (${colList}) VALUES ${batch.map(() => tuple).join(', ')}${onDup}`, batch.flatMap(values));
       inserted += batch.length;
     } catch {
       // Toplu deyim geri alındı (deyim düzeyi); hangi satırın bozuk olduğunu bulmak için tek tek dene
       for (const r of batch) {
         try {
-          await db.query(`INSERT INTO \`${t}\` (${colList}) VALUES ${tuple}`, values(r));
+          await db.query(`INSERT INTO \`${t}\` (${colList}) VALUES ${tuple}${onDup}`, values(r));
           inserted += 1;
         } catch (e) {
           failures.push({ table: t, id: meta.pk.map((k) => r[k]).join('/'), error: scrub(e.message) });
