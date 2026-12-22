@@ -1,7 +1,7 @@
 import { getTranslations } from 'next-intl/server';
 import { requireRole } from '@/core/auth';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
-import { AdminPageHeader } from '@/modules/admin-shell';
+import { AdminPageHeader } from '@/modules/admin-shell/admin';
 import { listVitals } from '@/modules/errors/server';
 
 const DATE = /^\d{4}-\d{2}-\d{2}$/;

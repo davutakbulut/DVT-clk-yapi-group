@@ -1,8 +1,9 @@
 import { notFound } from 'next/navigation';
 import { getTranslations } from 'next-intl/server';
 import { requireRole } from '@/core/auth';
-import { AdminPageHeader } from '@/modules/admin-shell';
-import { LEGAL_PAGE_KEYS, LegalPageForm } from '@/modules/static-pages';
+import { AdminPageHeader } from '@/modules/admin-shell/admin';
+import { LEGAL_PAGE_KEYS } from '@/modules/static-pages';
+import { LegalPageForm } from '@/modules/static-pages/admin';
 import { listLegalPagesForAdmin } from '@/modules/static-pages/server';
 
 export default async function EditLegalPage({ params }: { readonly params: Promise<{ key: string }> }) {

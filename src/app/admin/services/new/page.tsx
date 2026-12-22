@@ -1,7 +1,7 @@
 import { getTranslations } from 'next-intl/server';
 import { requireRole } from '@/core/auth';
-import { AdminPageHeader } from '@/modules/admin-shell';
-import { ServiceForm } from '@/modules/services';
+import { AdminPageHeader } from '@/modules/admin-shell/admin';
+import { ServiceForm } from '@/modules/services/admin';
 import { listImageChoices, listProjectCategoryChoices } from '@/modules/services/server';
 
 export default async function NewServicePage() {

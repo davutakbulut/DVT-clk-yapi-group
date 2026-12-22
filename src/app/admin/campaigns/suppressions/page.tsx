@@ -2,8 +2,8 @@ import { getTranslations } from 'next-intl/server';
 import { Button } from '@/components/ui/button';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { requireRole } from '@/core/auth';
-import { AdminPageHeader } from '@/modules/admin-shell';
-import { SuppressionForm } from '@/modules/mail-campaigns';
+import { AdminPageHeader } from '@/modules/admin-shell/admin';
+import { SuppressionForm } from '@/modules/mail-campaigns/admin';
 import { removeSuppression } from '@/modules/mail-campaigns/actions';
 import { listSuppressions } from '@/modules/mail-campaigns/server';
 

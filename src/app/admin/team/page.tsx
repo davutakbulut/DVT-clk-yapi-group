@@ -1,6 +1,7 @@
 import { getTranslations } from 'next-intl/server';
 import { requireRole } from '@/core/auth';
-import { AdminPageHeader, ContentTable, thumbSrc } from '@/modules/admin-shell';
+import { thumbSrc } from '@/modules/admin-shell';
+import { AdminPageHeader, ContentTable } from '@/modules/admin-shell/admin';
 import { deleteTeamMember, moveTeamMember } from '@/modules/corporate/actions';
 import { listTeamForAdmin } from '@/modules/corporate/server';
 

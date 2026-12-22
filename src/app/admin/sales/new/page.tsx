@@ -1,7 +1,7 @@
 import { getTranslations } from 'next-intl/server';
 import { requireRole } from '@/core/auth';
-import { AdminPageHeader } from '@/modules/admin-shell';
-import { SaleForm } from '@/modules/sales';
+import { AdminPageHeader } from '@/modules/admin-shell/admin';
+import { SaleForm } from '@/modules/sales/admin';
 import { latestRates, listSaleChoices } from '@/modules/sales/server';
 
 export default async function NewSalePage({ searchParams }: { readonly searchParams: Promise<{ customer?: string }> }) {

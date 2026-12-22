@@ -1,7 +1,7 @@
 import { getTranslations } from 'next-intl/server';
 import { requireRole } from '@/core/auth';
-import { AdminPageHeader } from '@/modules/admin-shell';
-import { AnalyticsOverview } from '@/modules/analytics';
+import { AdminPageHeader } from '@/modules/admin-shell/admin';
+import { AnalyticsOverview } from '@/modules/analytics/admin';
 import { loadOverview } from '@/modules/analytics/server';
 
 /** Analitik genel bakış (06-ANALYTICS). Sıcaklık haritası/huni/form Faz 24, hata/performans Faz 25. */

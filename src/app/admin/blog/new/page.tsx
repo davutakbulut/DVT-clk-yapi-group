@@ -1,7 +1,7 @@
 import { getTranslations } from 'next-intl/server';
 import { requireRole } from '@/core/auth';
-import { AdminPageHeader } from '@/modules/admin-shell';
-import { PostForm } from '@/modules/blog';
+import { AdminPageHeader } from '@/modules/admin-shell/admin';
+import { PostForm } from '@/modules/blog/admin';
 import { listPostChoices } from '@/modules/blog/server';
 
 export default async function NewPostPage() {

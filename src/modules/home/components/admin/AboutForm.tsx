@@ -6,10 +6,10 @@ import { Button } from '@/components/ui/button';
 import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
 import { IDLE } from '@/lib/formState';
-import { ActionMessage, FormSection, LocalizedField, PublishFields } from '@/modules/admin-shell';
+import { ActionMessage, FormSection, LocalizedField, PublishFields } from '@/modules/admin-shell/admin';
 import { saveAbout } from '../../actions';
 import type { AdminAbout, MediaChoice } from '../../data/adminHomeRepository';
-import { MediaPicker } from '@/modules/media';
+import { MediaPicker } from '@/modules/media/admin';
 
 interface Props {
   readonly about: AdminAbout | null;

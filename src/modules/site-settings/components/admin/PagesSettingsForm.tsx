@@ -4,7 +4,7 @@ import { useTranslations } from 'next-intl';
 import { useActionState } from 'react';
 import { Button } from '@/components/ui/button';
 import { IDLE } from '@/lib/formState';
-import { ActionMessage, FormSection, LocalizedField } from '@/modules/admin-shell';
+import { ActionMessage, FormSection, LocalizedField } from '@/modules/admin-shell/admin';
 import { savePagesCopy } from '../../actions';
 import { itemsToLines, type ProjectsPageCopy, type ServicesPageCopy } from '../../domain/pageCopy';
 

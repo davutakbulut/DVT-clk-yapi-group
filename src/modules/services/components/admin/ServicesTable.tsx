@@ -2,7 +2,8 @@ import NextLink from 'next/link';
 import { getTranslations } from 'next-intl/server';
 import { Button } from '@/components/ui/button';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
-import { StatusBadge, Thumb, thumbSrc } from '@/modules/admin-shell';
+import { thumbSrc } from '@/modules/admin-shell';
+import { StatusBadge, Thumb } from '@/modules/admin-shell/admin';
 import { deleteService, moveService } from '../../actions';
 import type { AdminServiceRow } from '../../data/adminServicesRepository';
 

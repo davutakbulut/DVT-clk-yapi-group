@@ -6,7 +6,7 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { IDLE } from '@/lib/formState';
-import { ActionMessage, FieldError } from '@/modules/admin-shell';
+import { ActionMessage, FieldError } from '@/modules/admin-shell/admin';
 import { resetOverride, saveGlossaryTerm, saveOverride } from '../../actions';
 import type { GlossaryTerm, OverrideRow } from '../../data/adminTranslationsRepository';
 

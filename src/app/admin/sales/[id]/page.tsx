@@ -3,8 +3,8 @@ import { notFound } from 'next/navigation';
 import { getTranslations } from 'next-intl/server';
 import { Button } from '@/components/ui/button';
 import { requireRole } from '@/core/auth';
-import { AdminPageHeader, FormSection } from '@/modules/admin-shell';
-import { ProjectFromSaleButton, SaleForm } from '@/modules/sales';
+import { AdminPageHeader, FormSection } from '@/modules/admin-shell/admin';
+import { ProjectFromSaleButton, SaleForm } from '@/modules/sales/admin';
 import { deleteSale } from '@/modules/sales/actions';
 import { getSale, latestRates, listSaleChoices } from '@/modules/sales/server';
 

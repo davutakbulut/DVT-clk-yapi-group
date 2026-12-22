@@ -1,8 +1,8 @@
 import { notFound } from 'next/navigation';
 import { getTranslations } from 'next-intl/server';
 import { requireRole } from '@/core/auth';
-import { AdminPageHeader, StatusBadge } from '@/modules/admin-shell';
-import { PostForm } from '@/modules/blog';
+import { AdminPageHeader, StatusBadge } from '@/modules/admin-shell/admin';
+import { PostForm } from '@/modules/blog/admin';
 import { getPostForAdmin, listPostChoices } from '@/modules/blog/server';
 
 export default async function EditPostPage({ params }: { readonly params: Promise<{ id: string }> }) {

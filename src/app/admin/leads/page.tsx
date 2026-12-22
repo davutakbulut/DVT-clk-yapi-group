@@ -2,7 +2,7 @@ import NextLink from 'next/link';
 import { getTranslations } from 'next-intl/server';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { requireRole } from '@/core/auth';
-import { AdminPageHeader } from '@/modules/admin-shell';
+import { AdminPageHeader } from '@/modules/admin-shell/admin';
 import { listLeadsForAdmin } from '@/modules/leads/server';
 
 const STATUSES = ['new', 'in_review', 'quoted', 'won', 'lost'] as const;

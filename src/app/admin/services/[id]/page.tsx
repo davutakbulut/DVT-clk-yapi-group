@@ -1,8 +1,8 @@
 import { notFound } from 'next/navigation';
 import { getTranslations } from 'next-intl/server';
 import { requireRole } from '@/core/auth';
-import { AdminPageHeader, StatusBadge } from '@/modules/admin-shell';
-import { ServiceForm } from '@/modules/services';
+import { AdminPageHeader, StatusBadge } from '@/modules/admin-shell/admin';
+import { ServiceForm } from '@/modules/services/admin';
 import { getServiceForAdmin, listImageChoices, listProjectCategoryChoices } from '@/modules/services/server';
 
 export default async function EditServicePage({ params }: { readonly params: Promise<{ id: string }> }) {

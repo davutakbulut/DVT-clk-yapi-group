@@ -1,7 +1,7 @@
 import NextLink from 'next/link';
 import { getTranslations } from 'next-intl/server';
 import { requireRole } from '@/core/auth';
-import { AdminPageHeader, StatusBadge } from '@/modules/admin-shell';
+import { AdminPageHeader, StatusBadge } from '@/modules/admin-shell/admin';
 import { listLegalPagesForAdmin } from '@/modules/static-pages/server';
 
 export default async function AdminPagesPage() {

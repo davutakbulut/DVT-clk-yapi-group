@@ -1,7 +1,7 @@
 import { getTranslations } from 'next-intl/server';
 import { requireRole } from '@/core/auth';
-import { AdminPageHeader } from '@/modules/admin-shell';
-import { PagesSettingsForm } from '@/modules/site-settings';
+import { AdminPageHeader } from '@/modules/admin-shell/admin';
+import { PagesSettingsForm } from '@/modules/site-settings/admin';
 import { loadSettingsForAdmin } from '@/modules/site-settings/server';
 
 /** Hizmetler & Projeler sayfa metinleri (K-106): sıfır statik veri — hero, gruplar, süreç, SSS, CTA panelden. */

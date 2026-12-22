@@ -1,7 +1,7 @@
 import { getTranslations } from 'next-intl/server';
 import { requireRole } from '@/core/auth';
-import { AdminPageHeader } from '@/modules/admin-shell';
-import { SocialLinksForm } from '@/modules/site-settings';
+import { AdminPageHeader } from '@/modules/admin-shell/admin';
+import { SocialLinksForm } from '@/modules/site-settings/admin';
 import { loadSettingsForAdmin } from '@/modules/site-settings/server';
 
 /** Sosyal medya bağlantıları: footer'daki yuvarlak ikon düğmeleri buradan yönetilir (site_settings.social.links). */

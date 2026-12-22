@@ -1,8 +1,8 @@
 import { getTranslations } from 'next-intl/server';
 import { Button } from '@/components/ui/button';
 import { requireRole } from '@/core/auth';
-import { AdminPageHeader } from '@/modules/admin-shell';
-import { RedirectForm } from '@/modules/redirects';
+import { AdminPageHeader } from '@/modules/admin-shell/admin';
+import { RedirectForm } from '@/modules/redirects/admin';
 import { deleteRedirect } from '@/modules/redirects/actions';
 import { listRedirectsForAdmin, listSlugHistory } from '@/modules/redirects/server';
 

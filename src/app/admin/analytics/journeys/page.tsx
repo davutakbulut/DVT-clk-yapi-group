@@ -1,7 +1,7 @@
 import { getTranslations } from 'next-intl/server';
 import { requireRole } from '@/core/auth';
-import { AdminPageHeader } from '@/modules/admin-shell';
-import { JourneyPanels } from '@/modules/analytics';
+import { AdminPageHeader } from '@/modules/admin-shell/admin';
+import { JourneyPanels } from '@/modules/analytics/admin';
 import { loadJourneys } from '@/modules/analytics/server';
 
 const DATE = /^\d{4}-\d{2}-\d{2}$/;

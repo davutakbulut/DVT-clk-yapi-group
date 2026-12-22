@@ -1,9 +1,9 @@
 import { getTranslations } from 'next-intl/server';
 import { requireRole } from '@/core/auth';
-import { AdminPageHeader } from '@/modules/admin-shell';
-import { AboutForm, HeroForm } from '@/modules/home';
+import { AdminPageHeader } from '@/modules/admin-shell/admin';
+import { AboutForm, HeroForm } from '@/modules/home/admin';
 import { getAdminHome } from '@/modules/home/server';
-import { HomePageSettingsForm } from '@/modules/site-settings';
+import { HomePageSettingsForm } from '@/modules/site-settings/admin';
 import { loadSettingsForAdmin } from '@/modules/site-settings/server';
 
 export default async function AdminHomePage() {

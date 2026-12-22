@@ -2,7 +2,7 @@ import NextLink from 'next/link';
 import { getFormatter, getTranslations } from 'next-intl/server';
 import { requireRole } from '@/core/auth';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
-import { AdminPageHeader, FormSection } from '@/modules/admin-shell';
+import { AdminPageHeader, FormSection } from '@/modules/admin-shell/admin';
 import { listInvoices, listSchedules } from '@/modules/finance/server';
 
 const STATUSES = ['not_issued', 'issued', 'sent', 'partially_paid', 'paid', 'cancelled'] as const;

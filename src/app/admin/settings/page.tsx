@@ -1,6 +1,6 @@
 import { getTranslations } from 'next-intl/server';
 import { requireRole } from '@/core/auth';
-import { SettingsForm } from '@/modules/site-settings';
+import { SettingsForm } from '@/modules/site-settings/admin';
 import { loadSettingsForAdmin } from '@/modules/site-settings/server';
 
 export default async function AdminSettingsPage() {

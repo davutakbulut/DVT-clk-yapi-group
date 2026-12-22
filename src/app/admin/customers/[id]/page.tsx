@@ -3,11 +3,12 @@ import { notFound } from 'next/navigation';
 import { getTranslations } from 'next-intl/server';
 import { Button } from '@/components/ui/button';
 import { requireRole } from '@/core/auth';
-import { AdminPageHeader, FormSection } from '@/modules/admin-shell';
-import { CustomerForm, displayName } from '@/modules/customers';
+import { AdminPageHeader, FormSection } from '@/modules/admin-shell/admin';
+import { displayName } from '@/modules/customers';
+import { CustomerForm } from '@/modules/customers/admin';
 import { anonymizeCustomer, deleteCustomer } from '@/modules/customers/actions';
 import { getCustomer, listMemberChoices } from '@/modules/customers/server';
-import { SalesForCustomer } from '@/modules/sales';
+import { SalesForCustomer } from '@/modules/sales/admin';
 
 export default async function CustomerDetailPage({ params }: { readonly params: Promise<{ id: string }> }) {
   const [t, gate, { id }] = await Promise.all([getTranslations('Admin'), requireRole(['super_admin', 'admin', 'sales', 'viewer']), params]);

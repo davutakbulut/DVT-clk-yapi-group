@@ -3,8 +3,8 @@ import { getTranslations } from 'next-intl/server';
 import { Button } from '@/components/ui/button';
 import { requireRole } from '@/core/auth';
 import { getSiteUrl } from '@/core/config/site';
-import { AdminPageHeader } from '@/modules/admin-shell';
-import { TemplateForm } from '@/modules/mail-campaigns';
+import { AdminPageHeader } from '@/modules/admin-shell/admin';
+import { TemplateForm } from '@/modules/mail-campaigns/admin';
 import { deleteCampaignTemplate } from '@/modules/mail-campaigns/actions';
 import { getCampaignTemplate, getSendingOverview } from '@/modules/mail-campaigns/server';
 

@@ -1,7 +1,7 @@
 import { getTranslations } from 'next-intl/server';
 import { requireRole } from '@/core/auth';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
-import { AdminPageHeader } from '@/modules/admin-shell';
+import { AdminPageHeader } from '@/modules/admin-shell/admin';
 import { listBrokenLinks } from '@/modules/errors/server';
 
 /** 🔗 Kırık linkler: en çok 404 alan yollar + referrer (SEO aksiyon listesi; yönlendirme /admin/redirects'ten). */

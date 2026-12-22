@@ -1,7 +1,7 @@
 import { getTranslations } from 'next-intl/server';
 import { requireRole } from '@/core/auth';
-import { AdminPageHeader } from '@/modules/admin-shell';
-import { ReportSections } from '@/modules/reports';
+import { AdminPageHeader } from '@/modules/admin-shell/admin';
+import { ReportSections } from '@/modules/reports/admin';
 import { loadReportData } from '@/modules/reports/server';
 
 const DATE = /^\d{4}-\d{2}-\d{2}$/;

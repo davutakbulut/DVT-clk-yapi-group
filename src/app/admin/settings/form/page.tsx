@@ -1,7 +1,7 @@
 import { getTranslations } from 'next-intl/server';
 import { requireRole } from '@/core/auth';
-import { AdminPageHeader } from '@/modules/admin-shell';
-import { QuoteFormOptionsForm } from '@/modules/leads';
+import { AdminPageHeader } from '@/modules/admin-shell/admin';
+import { QuoteFormOptionsForm } from '@/modules/leads/admin';
 import { getQuoteFormOptionsText } from '@/modules/leads/server';
 
 export default async function QuoteFormSettingsPage() {

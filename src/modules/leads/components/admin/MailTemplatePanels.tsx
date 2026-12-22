@@ -7,7 +7,7 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
 import { IDLE } from '@/lib/formState';
-import { ActionMessage } from '@/modules/admin-shell';
+import { ActionMessage } from '@/modules/admin-shell/admin';
 import { saveMailTemplate, sendTestMail } from '../../actions';
 import type { MailTemplateRow } from '../../data/adminLeadsRepository';
 

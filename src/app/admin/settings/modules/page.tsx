@@ -1,7 +1,8 @@
 import { getTranslations } from 'next-intl/server';
 import { requireRole } from '@/core/auth';
-import { AdminPageHeader } from '@/modules/admin-shell';
-import { getPublicSettings, ModulesForm } from '@/modules/site-settings';
+import { AdminPageHeader } from '@/modules/admin-shell/admin';
+import { getPublicSettings } from '@/modules/site-settings';
+import { ModulesForm } from '@/modules/site-settings/admin';
 
 /** Kill switch (K-43): sorun çıkaran modül dağıtım yapmadan kapatılır. */
 export default async function ModulesPage() {

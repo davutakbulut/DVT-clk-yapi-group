@@ -1,8 +1,9 @@
 import { getTranslations } from 'next-intl/server';
 import NextLink from 'next/link';
 import { requireRole } from '@/core/auth';
-import { AdminPageHeader } from '@/modules/admin-shell';
-import { flattenMessages, TranslationsTable, type LabelEntry } from '@/modules/translations';
+import { AdminPageHeader } from '@/modules/admin-shell/admin';
+import { flattenMessages } from '@/modules/translations';
+import { TranslationsTable, type LabelEntry } from '@/modules/translations/admin';
 import { listOverrides } from '@/modules/translations/server';
 import en from '../../../../messages/en.json';
 import tr from '../../../../messages/tr.json';

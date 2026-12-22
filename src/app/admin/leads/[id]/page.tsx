@@ -2,10 +2,10 @@ import NextLink from 'next/link';
 import { notFound } from 'next/navigation';
 import { getTranslations } from 'next-intl/server';
 import { requireRole } from '@/core/auth';
-import { AdminPageHeader, FormSection } from '@/modules/admin-shell';
-import { ConvertLeadButton } from '@/modules/customers';
-import { LeadNoteForm, LeadReplyForm, LeadStatusForm } from '@/modules/leads';
-import { ConvertLeadToSaleButton } from '@/modules/sales';
+import { AdminPageHeader, FormSection } from '@/modules/admin-shell/admin';
+import { ConvertLeadButton } from '@/modules/customers/admin';
+import { LeadNoteForm, LeadReplyForm, LeadStatusForm } from '@/modules/leads/admin';
+import { ConvertLeadToSaleButton } from '@/modules/sales/admin';
 import { getLeadForAdmin, listStaffChoices } from '@/modules/leads/server';
 
 export default async function AdminLeadDetailPage({ params }: { readonly params: Promise<{ id: string }> }) {

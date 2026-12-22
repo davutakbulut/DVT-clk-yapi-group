@@ -1,8 +1,8 @@
 import { notFound } from 'next/navigation';
 import { getTranslations } from 'next-intl/server';
 import { requireRole } from '@/core/auth';
-import { AdminPageHeader, StatusBadge } from '@/modules/admin-shell';
-import { ProductForm } from '@/modules/products';
+import { AdminPageHeader, StatusBadge } from '@/modules/admin-shell/admin';
+import { ProductForm } from '@/modules/products/admin';
 import { getProductForAdmin, listProductChoices } from '@/modules/products/server';
 
 export default async function EditProductPage({ params }: { readonly params: Promise<{ id: string }> }) {

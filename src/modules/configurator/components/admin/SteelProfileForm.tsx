@@ -6,7 +6,7 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { IDLE } from '@/lib/formState';
-import { ActionMessage, FieldError } from '@/modules/admin-shell';
+import { ActionMessage, FieldError } from '@/modules/admin-shell/admin';
 import { saveSteelProfile } from '../../actions';
 import type { AdminSteelProfile } from '../../data/adminProfilesRepository';
 import { computeSectionProps, FAMILY_KEYS, FAMILY_KIND, type FamilyKey } from '../../engine/catalog';

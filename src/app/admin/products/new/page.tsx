@@ -1,7 +1,7 @@
 import { getTranslations } from 'next-intl/server';
 import { requireRole } from '@/core/auth';
-import { AdminPageHeader } from '@/modules/admin-shell';
-import { ProductForm } from '@/modules/products';
+import { AdminPageHeader } from '@/modules/admin-shell/admin';
+import { ProductForm } from '@/modules/products/admin';
 import { listProductChoices } from '@/modules/products/server';
 
 export default async function NewProductPage() {

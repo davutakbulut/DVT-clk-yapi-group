@@ -3,7 +3,7 @@ import { getTranslations } from 'next-intl/server';
 import { Button } from '@/components/ui/button';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { requireRole } from '@/core/auth';
-import { AdminPageHeader } from '@/modules/admin-shell';
+import { AdminPageHeader } from '@/modules/admin-shell/admin';
 import { moderateComment } from '@/modules/blog/actions';
 import { listCommentsForAdmin } from '@/modules/blog/server';
 

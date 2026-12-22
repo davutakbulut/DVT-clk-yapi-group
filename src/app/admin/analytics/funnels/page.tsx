@@ -1,8 +1,8 @@
 import { getTranslations } from 'next-intl/server';
 import { Button } from '@/components/ui/button';
 import { requireRole } from '@/core/auth';
-import { AdminPageHeader } from '@/modules/admin-shell';
-import { FunnelForm, FunnelResultTable } from '@/modules/analytics';
+import { AdminPageHeader } from '@/modules/admin-shell/admin';
+import { FunnelForm, FunnelResultTable } from '@/modules/analytics/admin';
 import { deleteFunnel } from '@/modules/analytics/actions';
 import { evaluateFunnel, listFunnels } from '@/modules/analytics/server';
 

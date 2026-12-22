@@ -6,11 +6,11 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { IDLE } from '@/lib/formState';
-import { ActionMessage, FieldError, FormSection, LocalizedField, PublishFields, type MediaOption } from '@/modules/admin-shell';
+import { ActionMessage, FieldError, FormSection, LocalizedField, PublishFields, type MediaOption } from '@/modules/admin-shell/admin';
 import { saveMaterialPrice, savePriceGuide } from '../../actions';
 import type { AdminMaterialPrice, AdminPriceGuide, Choice } from '../../data/adminPricingRepository';
 import { formatPriceRows } from '../../domain/priceLines';
-import { MediaPicker } from '@/modules/media';
+import { MediaPicker } from '@/modules/media/admin';
 
 const UNITS = ['ton', 'kg', 'm2', 'm', 'piece'] as const;
 const MATERIAL_UNITS = ['kg', 'ton', 'm2', 'm', 'piece', 'hour'] as const;

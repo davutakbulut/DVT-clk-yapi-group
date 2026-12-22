@@ -1,7 +1,7 @@
 import NextLink from 'next/link';
 import { getTranslations } from 'next-intl/server';
 import { requireRole } from '@/core/auth';
-import { AdminPageHeader, ContentTable } from '@/modules/admin-shell';
+import { AdminPageHeader, ContentTable } from '@/modules/admin-shell/admin';
 import { deletePriceGuide, movePriceGuide } from '@/modules/pricing/actions';
 import { listPriceGuidesForAdmin } from '@/modules/pricing/server';
 

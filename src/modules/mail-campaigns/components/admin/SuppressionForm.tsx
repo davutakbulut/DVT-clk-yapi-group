@@ -6,7 +6,7 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { IDLE } from '@/lib/formState';
-import { ActionMessage, FieldError } from '@/modules/admin-shell';
+import { ActionMessage, FieldError } from '@/modules/admin-shell/admin';
 import { addSuppression } from '../../actions';
 
 /** Engel listesine elle ekleme: geri dönen adres, şikâyet ya da telefonla gelen "göndermeyin" isteği. */

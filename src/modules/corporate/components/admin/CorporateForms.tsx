@@ -7,10 +7,10 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
 import { IDLE } from '@/lib/formState';
-import { ActionMessage, FieldError, FormSection, LocalizedField, PublishFields, type MediaOption } from '@/modules/admin-shell';
+import { ActionMessage, FieldError, FormSection, LocalizedField, PublishFields, type MediaOption } from '@/modules/admin-shell/admin';
 import { saveCertificate, saveClient, saveFaq, saveJobPosting, saveTeamMember, updateApplication } from '../../actions';
 import type { AdminApplication, AdminCertificate, AdminClient, AdminFaq, AdminJobPosting, AdminTeamMember } from '../../data/adminCorporateRepository';
-import { MediaPicker } from '@/modules/media';
+import { MediaPicker } from '@/modules/media/admin';
 
 const publishValue = (v: { status: string; published_locales: readonly string[]; reviewedEn: boolean; slug?: Readonly<Partial<Record<string, string>>> | null } | null) => (v ? { status: v.status, published_locales: v.published_locales, reviewedEn: v.reviewedEn, slug: v.slug ?? null } : null);
 

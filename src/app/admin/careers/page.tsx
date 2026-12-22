@@ -1,6 +1,6 @@
 import { getTranslations } from 'next-intl/server';
 import { requireRole } from '@/core/auth';
-import { AdminPageHeader, ContentTable } from '@/modules/admin-shell';
+import { AdminPageHeader, ContentTable } from '@/modules/admin-shell/admin';
 import { deleteJobPosting } from '@/modules/corporate/actions';
 import { listJobPostingsForAdmin } from '@/modules/corporate/server';
 

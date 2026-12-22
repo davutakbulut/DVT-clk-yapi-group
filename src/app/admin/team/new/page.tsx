@@ -1,7 +1,7 @@
 import { getTranslations } from 'next-intl/server';
 import { requireRole } from '@/core/auth';
-import { AdminPageHeader } from '@/modules/admin-shell';
-import { TeamMemberForm } from '@/modules/corporate';
+import { AdminPageHeader } from '@/modules/admin-shell/admin';
+import { TeamMemberForm } from '@/modules/corporate/admin';
 import { listMediaChoices } from '@/modules/corporate/server';
 
 export default async function NewPage() {

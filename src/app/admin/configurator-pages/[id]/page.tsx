@@ -1,8 +1,8 @@
 import { notFound } from 'next/navigation';
 import { getTranslations } from 'next-intl/server';
 import { requireRole } from '@/core/auth';
-import { AdminPageHeader, StatusBadge } from '@/modules/admin-shell';
-import { GuideForm } from '@/modules/configurator-pages';
+import { AdminPageHeader, StatusBadge } from '@/modules/admin-shell/admin';
+import { GuideForm } from '@/modules/configurator-pages/admin';
 import { getGuideForAdmin, listGuideImageChoices } from '@/modules/configurator-pages/server';
 
 export default async function EditConfiguratorPagePage({ params }: { readonly params: Promise<{ id: string }> }) {

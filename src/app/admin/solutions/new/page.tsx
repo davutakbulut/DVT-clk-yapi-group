@@ -1,7 +1,7 @@
 import { getTranslations } from 'next-intl/server';
 import { requireRole } from '@/core/auth';
-import { AdminPageHeader } from '@/modules/admin-shell';
-import { SolutionForm } from '@/modules/solutions';
+import { AdminPageHeader } from '@/modules/admin-shell/admin';
+import { SolutionForm } from '@/modules/solutions/admin';
 import { listSolutionChoices } from '@/modules/solutions/server';
 
 export default async function NewSolutionPage() {

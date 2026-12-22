@@ -7,8 +7,6 @@ export type { CookieBannerText, PublicSettings, ModuleKey } from './domain/setti
 export { MODULE_KEYS, MODULE_BY_PATH, isModuleEnabled } from './domain/settings';
 export { EMPTY_HOME_PAGE, EMPTY_PROJECTS_PAGE, EMPTY_SERVICES_PAGE, SERVICE_GROUP_KEYS, itemsToLines, linesToItems, type HomePageCopy, type ServiceGroupKey, type ServicesPageCopy, type ProjectsPageCopy } from './domain/pageCopy';
 export { extractMapEmbedUrl, mapEmbedSrc, mapLinkHref } from './domain/map';
-export { PagesSettingsForm } from './components/admin/PagesSettingsForm';
-export { HomePageSettingsForm } from './components/admin/HomePageSettingsForm';
 
 /** Asla fırlatmaz: veri gelmezse loglar ve varsayılanı döner — header/footer her koşulda render edilir. */
 export const getPublicSettings = cache(async (): Promise<PublicSettings> => { // K-104: istek başına bir kez (layout+header+footer ≈ 8 çağrı)
@@ -36,7 +34,3 @@ export async function hiddenMenuPaths(): Promise<ReadonlySet<string>> {
   const settings = await getPublicSettings();
   return new Set(Object.entries(MODULE_BY_PATH).filter(([, key]) => !isModuleEnabled(settings.modules, key)).map(([path]) => path));
 }
-export { SettingsForm } from './components/admin/SettingsForm';
-export { ModulesForm } from './components/admin/ModulesForm';
-export { CookieBannerForm, MaintenanceForm, SeoSettingsForm } from './components/admin/ExtraSettingsForms';
-export { SocialLinksForm } from './components/admin/SocialLinksForm';

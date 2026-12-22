@@ -1,8 +1,8 @@
 import { notFound } from 'next/navigation';
 import { getTranslations } from 'next-intl/server';
 import { requireRole } from '@/core/auth';
-import { AdminPageHeader, StatusBadge } from '@/modules/admin-shell';
-import { ProjectForm } from '@/modules/projects';
+import { AdminPageHeader, StatusBadge } from '@/modules/admin-shell/admin';
+import { ProjectForm } from '@/modules/projects/admin';
 import { getProjectForAdmin, listProjectChoices } from '@/modules/projects/server';
 
 export default async function EditProjectPage({ params }: { readonly params: Promise<{ id: string }> }) {

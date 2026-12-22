@@ -1,8 +1,8 @@
 import { getTranslations } from 'next-intl/server';
 import { Button } from '@/components/ui/button';
 import { requireRole } from '@/core/auth';
-import { AdminPageHeader } from '@/modules/admin-shell';
-import { FieldVideoForm } from '@/modules/field-videos';
+import { AdminPageHeader } from '@/modules/admin-shell/admin';
+import { FieldVideoForm } from '@/modules/field-videos/admin';
 import { deleteFieldVideo } from '@/modules/field-videos/actions';
 import { listFieldVideoChoices, listFieldVideosForAdmin } from '@/modules/field-videos/server';
 

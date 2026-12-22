@@ -1,7 +1,7 @@
 import { getTranslations } from 'next-intl/server';
 import { requireRole } from '@/core/auth';
-import { AdminPageHeader } from '@/modules/admin-shell';
-import { ProjectForm } from '@/modules/projects';
+import { AdminPageHeader } from '@/modules/admin-shell/admin';
+import { ProjectForm } from '@/modules/projects/admin';
 import { listProjectChoices } from '@/modules/projects/server';
 
 export default async function NewProjectPage() {

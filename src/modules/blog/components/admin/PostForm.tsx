@@ -6,11 +6,11 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { IDLE } from '@/lib/formState';
-import { ActionMessage, FieldError, FormSection, LocalizedField, PublishFields, type MediaOption } from '@/modules/admin-shell';
+import { ActionMessage, FieldError, FormSection, LocalizedField, PublishFields, type MediaOption } from '@/modules/admin-shell/admin';
 import { savePost } from '../../actions';
 import type { AdminPost, Choice } from '../../data/adminBlogRepository';
 import { SeoPanel } from './SeoPanel';
-import { MediaPicker } from '@/modules/media';
+import { MediaPicker } from '@/modules/media/admin';
 
 interface Props {
   readonly post: AdminPost | null;

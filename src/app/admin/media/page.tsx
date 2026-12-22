@@ -2,7 +2,7 @@ import NextLink from 'next/link';
 import { getTranslations } from 'next-intl/server';
 import { requireRole } from '@/core/auth';
 import { readMediaEnv } from '@/core/storage/mediaEnv';
-import { MediaCard, UploadForm } from '@/modules/media';
+import { MediaCard, UploadForm } from '@/modules/media/admin';
 import { listMedia } from '@/modules/media/server';
 
 export default async function AdminMediaPage({ searchParams }: { readonly searchParams: Promise<{ folder?: string }> }) {

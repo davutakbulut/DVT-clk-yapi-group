@@ -1,7 +1,7 @@
 import { getTranslations } from 'next-intl/server';
 import { requireRole } from '@/core/auth';
-import { AdminPageHeader } from '@/modules/admin-shell';
-import { CustomerForm } from '@/modules/customers';
+import { AdminPageHeader } from '@/modules/admin-shell/admin';
+import { CustomerForm } from '@/modules/customers/admin';
 import { listMemberChoices } from '@/modules/customers/server';
 
 export default async function NewCustomerPage() {

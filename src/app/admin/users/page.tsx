@@ -1,6 +1,6 @@
 import { getTranslations } from 'next-intl/server';
 import { requireRole } from '@/core/auth';
-import { UsersTable } from '@/modules/users';
+import { UsersTable } from '@/modules/users/admin';
 import { listProfiles } from '@/modules/users/server';
 
 export default async function AdminUsersPage() {

@@ -1,9 +1,10 @@
 import { getTranslations } from 'next-intl/server';
 import { Button } from '@/components/ui/button';
 import { requireRole } from '@/core/auth';
-import { AdminPageHeader, Thumb, thumbSrc } from '@/modules/admin-shell';
+import { thumbSrc } from '@/modules/admin-shell';
+import { AdminPageHeader, Thumb } from '@/modules/admin-shell/admin';
 import { listMediaChoices } from '@/modules/corporate/server';
-import { ProductCategoryForm } from '@/modules/products';
+import { ProductCategoryForm } from '@/modules/products/admin';
 import { deleteProductCategory, moveProductCategory } from '@/modules/products/actions';
 import { listProductCategoriesForAdmin } from '@/modules/products/server';
 

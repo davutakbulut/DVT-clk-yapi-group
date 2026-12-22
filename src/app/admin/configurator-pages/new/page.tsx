@@ -1,7 +1,7 @@
 import { getTranslations } from 'next-intl/server';
 import { requireRole } from '@/core/auth';
-import { AdminPageHeader } from '@/modules/admin-shell';
-import { GuideForm } from '@/modules/configurator-pages';
+import { AdminPageHeader } from '@/modules/admin-shell/admin';
+import { GuideForm } from '@/modules/configurator-pages/admin';
 import { listGuideImageChoices } from '@/modules/configurator-pages/server';
 
 export default async function NewConfiguratorPagePage() {

@@ -1,7 +1,7 @@
 import { getTranslations } from 'next-intl/server';
 import { requireRole } from '@/core/auth';
-import { AdminPageHeader } from '@/modules/admin-shell';
-import { NotificationList } from '@/modules/notifications';
+import { AdminPageHeader } from '@/modules/admin-shell/admin';
+import { NotificationList } from '@/modules/notifications/admin';
 import { listNotifications } from '@/modules/notifications/server';
 
 export default async function NotificationsPage() {

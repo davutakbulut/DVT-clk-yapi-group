@@ -1,8 +1,8 @@
 import { getTranslations } from 'next-intl/server';
 import { Button } from '@/components/ui/button';
 import { requireRole } from '@/core/auth';
-import { AdminPageHeader } from '@/modules/admin-shell';
-import { CategoryForm } from '@/modules/projects';
+import { AdminPageHeader } from '@/modules/admin-shell/admin';
+import { CategoryForm } from '@/modules/projects/admin';
 import { deleteCategory, moveCategory } from '@/modules/projects/actions';
 import { listCategoriesForAdmin } from '@/modules/projects/server';
 

@@ -578,6 +578,11 @@ Katalog, `assets/` altındaki gerçek iş fotoğraflarının gösterdiği dört 
 - **K-100 (dört basit konfigüratör, 2B şema, sepete ekle) → K-110:** altı tür tek 3B motorda; sepete ekleme bu sürümde yok.
 - **K-65 (hol geometrisi `buildStructure`) → K-110:** aynı ilke (saf TS geometri, sahne yalnız çizer) `engine/` altında altı tür için.
 
+### K-117 · Panel bileşenleri modülün `admin.ts` girişinden dışa aktarılır, `index.ts`'ten değil
+**Bağlam:** 2026-12-22 SEO/performans denetimi: ziyaretçi sayfaları sunucu bileşenleri olarak modüllerin `index.ts`'ini içe aktarıyor; `index.ts` panel formlarını (`components/admin/*`, `'use client'`) da yeniden dışa aktardığı için Next bunları istemci referansı sayıp her sayfanın paketine ekliyordu (ana sayfada 30+ panel formu ve sunucu eylemi referansı, zod). `sideEffects` ağaç sallaması istemci referanslarını ayıklamıyor.
+**Karar:** 29 modülde panel bileşenleri yeni `src/modules/*/admin.ts` girişine taşındı; `/admin` sayfaları ve panel bileşenleri oradan içe aktarır. ESLint `module-entry` deseni `admin.ts`'i kapsar. `index.ts`'e `components/admin` dışa aktarımı eklenmez.
+**Neden ayrı giriş, derin import değil:** modül sınırı (Kural 2) korunur; sözleşme dosyası yine modülün kökünde.
+
 ### K-103 · Hesabım: üyenin kendi verisine tam erişim (talep yazışması, firma bilgisi, sepet senkronu, KVKK silme/dışa aktarım)
 
 **Bağlam:** Ürün sahibi üyenin "her şeye" erişebilmesini istedi: teklifler, konfigürasyonlar, profil, üyelik silme, şifre/e-posta değiştirme, teklif düzenleme isteği, yarım kalan sepetler. Önceki `/hesabim` yalnız ad/telefon/dil + konfigürasyon listesiydi.

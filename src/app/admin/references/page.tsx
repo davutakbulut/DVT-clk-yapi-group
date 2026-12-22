@@ -1,8 +1,9 @@
 import { getTranslations } from 'next-intl/server';
 import { Button } from '@/components/ui/button';
 import { requireRole } from '@/core/auth';
-import { AdminPageHeader, Thumb, thumbSrc } from '@/modules/admin-shell';
-import { ClientForm } from '@/modules/corporate';
+import { thumbSrc } from '@/modules/admin-shell';
+import { AdminPageHeader, Thumb } from '@/modules/admin-shell/admin';
+import { ClientForm } from '@/modules/corporate/admin';
 import { deleteClient, moveClient } from '@/modules/corporate/actions';
 import { listClientsForAdmin, listMediaChoices } from '@/modules/corporate/server';
 

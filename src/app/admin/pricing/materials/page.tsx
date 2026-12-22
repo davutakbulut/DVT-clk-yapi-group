@@ -1,8 +1,8 @@
 import { getTranslations } from 'next-intl/server';
 import { Button } from '@/components/ui/button';
 import { requireRole } from '@/core/auth';
-import { AdminPageHeader } from '@/modules/admin-shell';
-import { MaterialPriceForm } from '@/modules/pricing';
+import { AdminPageHeader } from '@/modules/admin-shell/admin';
+import { MaterialPriceForm } from '@/modules/pricing/admin';
 import { deleteMaterialPrice } from '@/modules/pricing/actions';
 import { listMaterialPricesForAdmin } from '@/modules/pricing/server';
 

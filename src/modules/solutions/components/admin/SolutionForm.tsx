@@ -6,11 +6,11 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { IDLE } from '@/lib/formState';
-import { ActionMessage, FieldError, FormSection, LocalizedField, PublishFields, type MediaOption } from '@/modules/admin-shell';
+import { ActionMessage, FieldError, FormSection, LocalizedField, PublishFields, type MediaOption } from '@/modules/admin-shell/admin';
 import { saveSolution } from '../../actions';
 import type { AdminSolution, Choice } from '../../data/adminSolutionsRepository';
 import { formatAdvantages, formatComparisonRows } from '../../domain/solutionLines';
-import { MediaPicker } from '@/modules/media';
+import { MediaPicker } from '@/modules/media/admin';
 
 interface Props {
   readonly solution: AdminSolution | null;

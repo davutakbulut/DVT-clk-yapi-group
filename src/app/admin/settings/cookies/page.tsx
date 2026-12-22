@@ -1,7 +1,8 @@
 import { getTranslations } from 'next-intl/server';
 import { requireRole } from '@/core/auth';
-import { AdminPageHeader } from '@/modules/admin-shell';
-import { CookieBannerForm, getPublicSettings } from '@/modules/site-settings';
+import { AdminPageHeader } from '@/modules/admin-shell/admin';
+import { getPublicSettings } from '@/modules/site-settings';
+import { CookieBannerForm } from '@/modules/site-settings/admin';
 
 export default async function CookieSettingsPage() {
   const [t, gate] = await Promise.all([getTranslations('Admin'), requireRole(['super_admin', 'admin'])]);

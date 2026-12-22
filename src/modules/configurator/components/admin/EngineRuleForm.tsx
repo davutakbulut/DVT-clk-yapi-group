@@ -7,7 +7,7 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
 import { IDLE } from '@/lib/formState';
-import { ActionMessage, FieldError, FormSection } from '@/modules/admin-shell';
+import { ActionMessage, FieldError, FormSection } from '@/modules/admin-shell/admin';
 import { saveEngineRule } from '../../actions';
 import type { EngineRule } from '../../data/engineRepository';
 import type { CatalogRow } from '../../engine/catalog';

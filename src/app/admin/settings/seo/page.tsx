@@ -2,10 +2,11 @@ import { getFormatter, getTranslations } from 'next-intl/server';
 import { Button } from '@/components/ui/button';
 import { requireRole } from '@/core/auth';
 import { isSiteIndexable } from '@/core/config/site';
-import { AdminPageHeader } from '@/modules/admin-shell';
+import { AdminPageHeader } from '@/modules/admin-shell/admin';
 import { listMediaChoices } from '@/modules/corporate/server';
 import { orphanRoutes } from '@/modules/navigation/server';
-import { getPublicSettings, SeoSettingsForm } from '@/modules/site-settings';
+import { getPublicSettings } from '@/modules/site-settings';
+import { SeoSettingsForm } from '@/modules/site-settings/admin';
 import { triggerIndexNow } from '@/modules/site-settings/actions';
 import { getIndexNowStatus } from '@/modules/site-settings/server';
 

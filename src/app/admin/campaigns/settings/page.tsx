@@ -1,7 +1,7 @@
 import { getTranslations } from 'next-intl/server';
 import { requireRole } from '@/core/auth';
-import { AdminPageHeader } from '@/modules/admin-shell';
-import { BulkSettingsForm } from '@/modules/mail-campaigns';
+import { AdminPageHeader } from '@/modules/admin-shell/admin';
+import { BulkSettingsForm } from '@/modules/mail-campaigns/admin';
 import { getSendingOverview } from '@/modules/mail-campaigns/server';
 
 export default async function CampaignSettingsPage() {

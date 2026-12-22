@@ -1,7 +1,7 @@
 import NextLink from 'next/link';
 import { getTranslations } from 'next-intl/server';
 import { requireRole } from '@/core/auth';
-import { AdminPageHeader } from '@/modules/admin-shell';
+import { AdminPageHeader } from '@/modules/admin-shell/admin';
 import { CampaignList, getSendingOverview, listCampaigns } from '@/modules/mail-campaigns/server';
 
 /** Toplu E-posta (K-108): kampanya listesi + gönderim durumu. Yalnız super_admin/admin (RPC ve RLS de aynı rolü ister). */

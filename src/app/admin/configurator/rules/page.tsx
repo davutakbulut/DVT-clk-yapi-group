@@ -1,8 +1,9 @@
 import NextLink from 'next/link';
 import { getTranslations } from 'next-intl/server';
 import { requireRole } from '@/core/auth';
-import { AdminPageHeader } from '@/modules/admin-shell';
-import { DEFAULT_RULES, EMPTY_ENGINE_RULE, ENGINE_KINDS, EngineRuleForm, getCachedCatalogRows, getCachedEngineRules, getCachedRules, RulesForm } from '@/modules/configurator';
+import { AdminPageHeader } from '@/modules/admin-shell/admin';
+import { DEFAULT_RULES, EMPTY_ENGINE_RULE, ENGINE_KINDS, getCachedCatalogRows, getCachedEngineRules, getCachedRules } from '@/modules/configurator';
+import { EngineRuleForm, RulesForm } from '@/modules/configurator/admin';
 import { listRuleChoices } from '@/modules/configurator/server';
 
 /** Konfigüratör ayarları (yalnız admin): fiyat/işçilik + her tür için alan sınırları, varsayılan profiller, notlar (K-110). */

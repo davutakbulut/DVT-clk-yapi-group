@@ -1,8 +1,8 @@
 import { getTranslations } from 'next-intl/server';
 import { Button } from '@/components/ui/button';
 import { requireRole } from '@/core/auth';
-import { AdminPageHeader, StatusBadge } from '@/modules/admin-shell';
-import { FaqForm } from '@/modules/corporate';
+import { AdminPageHeader, StatusBadge } from '@/modules/admin-shell/admin';
+import { FaqForm } from '@/modules/corporate/admin';
 import { deleteFaq, moveFaq } from '@/modules/corporate/actions';
 import { listFaqEntityChoices, listFaqsForAdmin } from '@/modules/corporate/server';
 

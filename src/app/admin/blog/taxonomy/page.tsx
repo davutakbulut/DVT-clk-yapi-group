@@ -1,8 +1,8 @@
 import { getTranslations } from 'next-intl/server';
 import { Button } from '@/components/ui/button';
 import { requireRole } from '@/core/auth';
-import { AdminPageHeader } from '@/modules/admin-shell';
-import { TaxonomyForm } from '@/modules/blog';
+import { AdminPageHeader } from '@/modules/admin-shell/admin';
+import { TaxonomyForm } from '@/modules/blog/admin';
 import { deleteTaxonomy } from '@/modules/blog/actions';
 import { listTaxonomyForAdmin } from '@/modules/blog/server';
 

@@ -15,7 +15,9 @@ src/
 │  ├─ events.ts            yaydığı ve dinlediği olaylar
 │  ├─ module.config.ts     route, admin menü, yetki, açık/kapalı bayrağı
 │  ├─ __tests__/
-│  └─ index.ts             ★ PUBLIC API — dışarıdan sadece bu import edilir
+│  ├─ server.ts            PUBLIC API (yalnız sunucu)
+│  ├─ admin.ts             PUBLIC API (yalnız panel bileşenleri, K-117)
+│  └─ index.ts             ★ PUBLIC API — dışarıdan sadece bu import edilir (panel bileşeni içermez)
 │
 ├─ core/                   çapraz kesen altyapı
 │  ├─ db/                  Supabase istemcileri, bağlantı havuzu
@@ -44,6 +46,7 @@ app  →  modules  →  core            ✅ izinli yön
 core →  modules                     ❌ yasak
 modules/a/… → modules/b/data/…      ❌ derin import yasak
 modules/a  → modules/b (index.ts)   ✅ public API
+app/admin  → modules/b (admin.ts)   ✅ panel bileşenleri (K-117)
 ```
 
 **ESLint ile zorlanır** (`eslint-plugin-boundaries` + `no-restricted-imports`). Derleme zamanında hata verir.

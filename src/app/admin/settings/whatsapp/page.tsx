@@ -1,6 +1,6 @@
 import { getTranslations } from 'next-intl/server';
 import { requireRole } from '@/core/auth';
-import { WhatsAppForm } from '@/modules/whatsapp';
+import { WhatsAppForm } from '@/modules/whatsapp/admin';
 import { loadWhatsAppForAdmin } from '@/modules/whatsapp/server';
 
 export default async function AdminWhatsAppPage() {

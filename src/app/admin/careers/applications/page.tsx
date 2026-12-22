@@ -1,8 +1,8 @@
 import NextLink from 'next/link';
 import { getTranslations } from 'next-intl/server';
 import { requireRole } from '@/core/auth';
-import { AdminPageHeader } from '@/modules/admin-shell';
-import { ApplicationStatusForm } from '@/modules/corporate';
+import { AdminPageHeader } from '@/modules/admin-shell/admin';
+import { ApplicationStatusForm } from '@/modules/corporate/admin';
 import { listApplicationsForAdmin } from '@/modules/corporate/server';
 
 const STATUSES = ['new', 'reviewing', 'interview', 'offer', 'hired', 'rejected', 'withdrawn'] as const;

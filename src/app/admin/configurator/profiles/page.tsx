@@ -1,8 +1,8 @@
 import { getTranslations } from 'next-intl/server';
 import { Button } from '@/components/ui/button';
 import { requireRole } from '@/core/auth';
-import { AdminPageHeader } from '@/modules/admin-shell';
-import { SteelProfileForm } from '@/modules/configurator';
+import { AdminPageHeader } from '@/modules/admin-shell/admin';
+import { SteelProfileForm } from '@/modules/configurator/admin';
 import { deleteSteelProfile } from '@/modules/configurator/actions';
 import { listSteelProfilesForAdmin } from '@/modules/configurator/server';
 

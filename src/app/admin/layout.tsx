@@ -7,8 +7,9 @@ import type { ReactNode } from 'react';
 import { getCurrentUser } from '@/core/auth';
 import { getPublicSettings } from '@/modules/site-settings';
 import { fontClassNames } from '@/ui/fonts';
-import { ADMIN_NAV, AdminShell } from '@/modules/admin-shell';
-import { NotificationBell } from '@/modules/notifications';
+import { ADMIN_NAV } from '@/modules/admin-shell';
+import { AdminShell } from '@/modules/admin-shell/admin';
+import { NotificationBell } from '@/modules/notifications/admin';
 import '@/styles/globals.css';
 
 // K-36: dört katmanın üçüncüsü (başlık next.config'de, robots.txt'de Disallow, sitemap'te yok).

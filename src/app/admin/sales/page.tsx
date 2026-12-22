@@ -2,7 +2,7 @@ import NextLink from 'next/link';
 import { getFormatter, getTranslations } from 'next-intl/server';
 import { requireRole } from '@/core/auth';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
-import { AdminPageHeader } from '@/modules/admin-shell';
+import { AdminPageHeader } from '@/modules/admin-shell/admin';
 import { marginBand } from '@/modules/sales';
 import { listSales } from '@/modules/sales/server';
 

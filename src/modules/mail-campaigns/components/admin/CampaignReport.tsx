@@ -4,7 +4,7 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@
 import { getSiteUrl } from '@/core/config/site';
 import { campaignVariables, unsubscribeUrls } from '@/core/mail/bulkSettings';
 import { renderCampaignMail } from '@/core/mail/render';
-import { FormSection } from '@/modules/admin-shell';
+import { FormSection } from '@/modules/admin-shell/admin';
 import { changeCampaignState, duplicateCampaign, saveCampaignAsTemplate } from '../../actions';
 import type { CampaignDetail, RecipientRow, SendingOverview } from '../../data/adminCampaignsRepository';
 import { estimateMinutes, progressPercent, RECIPIENT_STATUSES, type RecipientStatus } from '../../domain/types';

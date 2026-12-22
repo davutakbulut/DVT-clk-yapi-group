@@ -3,8 +3,9 @@ import { getTranslations } from 'next-intl/server';
 import { Button } from '@/components/ui/button';
 import { requireRole } from '@/core/auth';
 import { getSiteUrl } from '@/core/config/site';
-import { AdminPageHeader } from '@/modules/admin-shell';
-import { CampaignForm, CampaignStatusBadge, RECIPIENT_STATUSES, type RecipientStatus } from '@/modules/mail-campaigns';
+import { AdminPageHeader } from '@/modules/admin-shell/admin';
+import { RECIPIENT_STATUSES, type RecipientStatus } from '@/modules/mail-campaigns';
+import { CampaignForm, CampaignStatusBadge } from '@/modules/mail-campaigns/admin';
 import { deleteCampaign, saveCampaignAsTemplate } from '@/modules/mail-campaigns/actions';
 import { CampaignReport, getCampaign, getSendingOverview, listAudienceCities, listCampaignTemplates, listRecipients } from '@/modules/mail-campaigns/server';
 

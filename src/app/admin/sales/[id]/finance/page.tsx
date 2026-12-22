@@ -3,8 +3,8 @@ import { notFound } from 'next/navigation';
 import { getFormatter, getTranslations } from 'next-intl/server';
 import { Button } from '@/components/ui/button';
 import { requireRole } from '@/core/auth';
-import { AdminPageHeader, FormSection } from '@/modules/admin-shell';
-import { InvoiceForm, PaymentForm, ScheduleForm } from '@/modules/finance';
+import { AdminPageHeader, FormSection } from '@/modules/admin-shell/admin';
+import { InvoiceForm, PaymentForm, ScheduleForm } from '@/modules/finance/admin';
 import { deleteInvoice, deletePayment } from '@/modules/finance/actions';
 import { getSaleFinance } from '@/modules/finance/server';
 

@@ -2,7 +2,7 @@ import NextLink from 'next/link';
 import { getTranslations } from 'next-intl/server';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { requireRole } from '@/core/auth';
-import { AdminPageHeader } from '@/modules/admin-shell';
+import { AdminPageHeader } from '@/modules/admin-shell/admin';
 import { listCampaignTemplates } from '@/modules/mail-campaigns/server';
 
 /** Hazır e-posta şablonları (K-109): kampanya taslağındaki seçicinin kaynağı. Yalnız super_admin/admin. */

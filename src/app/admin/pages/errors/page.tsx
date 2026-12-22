@@ -1,6 +1,6 @@
 import { getTranslations } from 'next-intl/server';
 import { requireRole } from '@/core/auth';
-import { ErrorPageForm } from '@/modules/static-pages';
+import { ErrorPageForm } from '@/modules/static-pages/admin';
 import { listSystemPagesForAdmin } from '@/modules/static-pages/server';
 
 export default async function AdminErrorPagesPage() {

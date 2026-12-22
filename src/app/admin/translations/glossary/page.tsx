@@ -1,8 +1,8 @@
 import { getTranslations } from 'next-intl/server';
 import { Button } from '@/components/ui/button';
 import { requireRole } from '@/core/auth';
-import { AdminPageHeader } from '@/modules/admin-shell';
-import { GlossaryForm } from '@/modules/translations';
+import { AdminPageHeader } from '@/modules/admin-shell/admin';
+import { GlossaryForm } from '@/modules/translations/admin';
 import { deleteGlossaryTerm } from '@/modules/translations/actions';
 import { listGlossary } from '@/modules/translations/server';
 

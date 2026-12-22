@@ -1,8 +1,8 @@
 import { getTranslations } from 'next-intl/server';
 import { requireRole } from '@/core/auth';
 import { getSiteUrl } from '@/core/config/site';
-import { AdminPageHeader } from '@/modules/admin-shell';
-import { TemplateForm } from '@/modules/mail-campaigns';
+import { AdminPageHeader } from '@/modules/admin-shell/admin';
+import { TemplateForm } from '@/modules/mail-campaigns/admin';
 import { getSendingOverview } from '@/modules/mail-campaigns/server';
 
 export default async function NewCampaignTemplatePage() {

@@ -2,7 +2,7 @@ import { notFound } from 'next/navigation';
 import { getTranslations } from 'next-intl/server';
 import { requireRole } from '@/core/auth';
 import { routing } from '@/i18n/routing';
-import { MenuItemsManager } from '@/modules/navigation';
+import { MenuItemsManager } from '@/modules/navigation/admin';
 import { listMenuItemsForAdmin } from '@/modules/navigation/server';
 
 export default async function AdminMenuPage({ params }: { readonly params: Promise<{ key: string }> }) {

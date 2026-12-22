@@ -1,7 +1,8 @@
 import { getTranslations } from 'next-intl/server';
 import { requireRole } from '@/core/auth';
-import { AdminPageHeader } from '@/modules/admin-shell';
-import { getPublicSettings, MaintenanceForm } from '@/modules/site-settings';
+import { AdminPageHeader } from '@/modules/admin-shell/admin';
+import { getPublicSettings } from '@/modules/site-settings';
+import { MaintenanceForm } from '@/modules/site-settings/admin';
 
 export default async function MaintenancePage() {
   const [t, gate] = await Promise.all([getTranslations('Admin'), requireRole(['super_admin', 'admin'])]);

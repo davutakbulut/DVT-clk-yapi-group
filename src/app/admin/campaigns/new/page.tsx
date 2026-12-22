@@ -1,8 +1,8 @@
 import { getTranslations } from 'next-intl/server';
 import { requireRole } from '@/core/auth';
 import { getSiteUrl } from '@/core/config/site';
-import { AdminPageHeader } from '@/modules/admin-shell';
-import { CampaignForm } from '@/modules/mail-campaigns';
+import { AdminPageHeader } from '@/modules/admin-shell/admin';
+import { CampaignForm } from '@/modules/mail-campaigns/admin';
 import { getSendingOverview, listAudienceCities, listCampaignTemplates } from '@/modules/mail-campaigns/server';
 
 export default async function NewCampaignPage() {

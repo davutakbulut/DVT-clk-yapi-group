@@ -1,6 +1,6 @@
 import { getFormatter, getTranslations } from 'next-intl/server';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
-import { FormSection } from '@/modules/admin-shell';
+import { FormSection } from '@/modules/admin-shell/admin';
 import type { ReportData } from '../../data/reportsRepository';
 import { aging, byCustomer, byMonth, byService, calendar, costBreakdown, funnel, invoiceStatus, periodSummary } from '../../domain/aggregate';
 

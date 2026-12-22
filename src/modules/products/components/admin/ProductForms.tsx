@@ -7,13 +7,13 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
 import { IDLE } from '@/lib/formState';
-import { ActionMessage, FieldError, FormSection, LocalizedField, PublishFields, type MediaOption } from '@/modules/admin-shell';
+import { ActionMessage, FieldError, FormSection, LocalizedField, PublishFields, type MediaOption } from '@/modules/admin-shell/admin';
 import { saveProduct, saveProductCategory } from '../../actions';
 import { PRODUCT_CATEGORY_ICON_KEYS } from '../../domain/categoryIcons';
 import type { AdminProduct, AdminProductCategory, Choice } from '../../data/adminProductsRepository';
 import { DRAW_KINDS, formatFacts, formatFormats, formatGrouped, formatGroups, formatAdvanced, formatForms } from '../../domain/productConfig';
 import { formatSpecs, formatVariants } from '../../domain/productLines';
-import { MediaPicker } from '@/modules/media';
+import { MediaPicker } from '@/modules/media/admin';
 
 const DOC_TYPES = ['datasheet', 'certificate', 'installation_guide', 'other'] as const;
 

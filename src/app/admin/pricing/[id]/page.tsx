@@ -1,8 +1,8 @@
 import { notFound } from 'next/navigation';
 import { getTranslations } from 'next-intl/server';
 import { requireRole } from '@/core/auth';
-import { AdminPageHeader, StatusBadge } from '@/modules/admin-shell';
-import { PriceGuideForm } from '@/modules/pricing';
+import { AdminPageHeader, StatusBadge } from '@/modules/admin-shell/admin';
+import { PriceGuideForm } from '@/modules/pricing/admin';
 import { getPriceGuideForAdmin, listPricingChoices } from '@/modules/pricing/server';
 import { listImageChoices } from '@/modules/services/server';
 

@@ -1,7 +1,7 @@
 import { getTranslations } from 'next-intl/server';
 import { requireRole } from '@/core/auth';
-import { AdminPageHeader } from '@/modules/admin-shell';
-import { AnalyticsSettingsForm } from '@/modules/analytics';
+import { AdminPageHeader } from '@/modules/admin-shell/admin';
+import { AnalyticsSettingsForm } from '@/modules/analytics/admin';
 import { getPublicSettings } from '@/modules/site-settings';
 
 export default async function AnalyticsSettingsPage() {

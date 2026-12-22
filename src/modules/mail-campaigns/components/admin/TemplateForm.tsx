@@ -7,7 +7,7 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
 import { IDLE } from '@/lib/formState';
-import { ActionMessage, FieldError, FormSection } from '@/modules/admin-shell';
+import { ActionMessage, FieldError, FormSection } from '@/modules/admin-shell/admin';
 import { saveCampaignTemplate } from '../../actions';
 import { findPlaceholders, TEMPLATE_CATEGORIES, type CampaignTemplate, type LocalizedPair } from '../../domain/types';
 import { MailPreview, type PreviewContext } from './MailPreview';

@@ -4,7 +4,7 @@ import { useTranslations } from 'next-intl';
 import { useActionState } from 'react';
 import { Button } from '@/components/ui/button';
 import { IDLE } from '@/lib/formState';
-import { ActionMessage, FormSection } from '@/modules/admin-shell';
+import { ActionMessage, FormSection } from '@/modules/admin-shell/admin';
 import { saveModules } from '../../actions';
 import { isModuleEnabled, MODULE_KEYS, type PublicSettings } from '../../domain/settings';
 

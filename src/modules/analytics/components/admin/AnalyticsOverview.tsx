@@ -1,6 +1,6 @@
 import { getTranslations } from 'next-intl/server';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
-import { FormSection } from '@/modules/admin-shell';
+import { FormSection } from '@/modules/admin-shell/admin';
 import type { AnalyticsOverview as Overview, OverviewRow } from '../../data/analyticsRepository';
 
 function Bar({ value, max }: { readonly value: number; readonly max: number }) {

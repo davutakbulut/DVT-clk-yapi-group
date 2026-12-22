@@ -8,7 +8,7 @@ import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
 import type { BulkMailSettings } from '@/core/mail/bulkSettings';
 import { IDLE } from '@/lib/formState';
-import { ActionMessage, FieldError, FormSection } from '@/modules/admin-shell';
+import { ActionMessage, FieldError, FormSection } from '@/modules/admin-shell/admin';
 import { computeAudience, saveCampaign, sendTestCampaign, startCampaign, type AudienceState, type StartState, type TestSendState } from '../../actions';
 import type { CampaignDetail } from '../../data/adminCampaignsRepository';
 import { CAMPAIGN_SEGMENTS, estimateMinutes, findPlaceholders, formatManualList, MANUAL_LIMIT, templateContent, type CampaignTemplate } from '../../domain/types';

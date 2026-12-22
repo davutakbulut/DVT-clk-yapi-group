@@ -1,8 +1,8 @@
 import { notFound } from 'next/navigation';
 import { getTranslations } from 'next-intl/server';
 import { requireRole } from '@/core/auth';
-import { AdminPageHeader, StatusBadge } from '@/modules/admin-shell';
-import { JobPostingForm } from '@/modules/corporate';
+import { AdminPageHeader, StatusBadge } from '@/modules/admin-shell/admin';
+import { JobPostingForm } from '@/modules/corporate/admin';
 import { getJobPostingForAdmin } from '@/modules/corporate/server';
 
 export default async function EditPage({ params }: { readonly params: Promise<{ id: string }> }) {

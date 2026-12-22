@@ -1,7 +1,7 @@
 import { getTranslations } from 'next-intl/server';
 import { requireRole } from '@/core/auth';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
-import { AdminPageHeader } from '@/modules/admin-shell';
+import { AdminPageHeader } from '@/modules/admin-shell/admin';
 import { changedFields, listAuditLogs } from '@/modules/audit/server';
 
 /** Denetim kaydı (0001): kim, ne zaman, neyi değiştirdi; yalnız-ekleme, silinemez. Süzgeç: tablo (?table=). */

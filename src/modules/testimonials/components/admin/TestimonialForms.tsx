@@ -7,7 +7,7 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
 import { IDLE } from '@/lib/formState';
-import { ActionMessage, FieldError } from '@/modules/admin-shell';
+import { ActionMessage, FieldError } from '@/modules/admin-shell/admin';
 import { saveGooglePlaceId, saveTestimonial, syncGoogleReviewsNow } from '../../actions';
 import type { AdminTestimonial, Choice } from '../../data/adminTestimonialsRepository';
 

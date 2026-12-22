@@ -1,7 +1,7 @@
 import { getTranslations } from 'next-intl/server';
 import { requireRole } from '@/core/auth';
-import { AdminPageHeader } from '@/modules/admin-shell';
-import { HeatmapPanels } from '@/modules/analytics';
+import { AdminPageHeader } from '@/modules/admin-shell/admin';
+import { HeatmapPanels } from '@/modules/analytics/admin';
 import { loadHeatmap, type Device } from '@/modules/analytics/server';
 
 const DATE = /^\d{4}-\d{2}-\d{2}$/;

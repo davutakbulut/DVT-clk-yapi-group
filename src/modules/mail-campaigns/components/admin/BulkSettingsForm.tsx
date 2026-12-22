@@ -7,7 +7,7 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import type { BulkMailSettings } from '@/core/mail/bulkSettings';
 import { IDLE } from '@/lib/formState';
-import { ActionMessage, FieldError, FormSection, LocalizedField } from '@/modules/admin-shell';
+import { ActionMessage, FieldError, FormSection, LocalizedField } from '@/modules/admin-shell/admin';
 import { saveBulkSettings } from '../../actions';
 
 /** Gönderim ayarları (site_settings 'mail.bulk'): hız sınırı · yanıt adresi · hitap · alt bilgi · "listeden çık" etiketi. */

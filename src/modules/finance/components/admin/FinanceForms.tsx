@@ -7,7 +7,7 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
 import { IDLE } from '@/lib/formState';
-import { ActionMessage, FieldError } from '@/modules/admin-shell';
+import { ActionMessage, FieldError } from '@/modules/admin-shell/admin';
 import { addPayment, saveInvoice, saveSchedules } from '../../actions';
 import type { InvoiceRow, SaleFinance, ScheduleRow } from '../../data/adminFinanceRepository';
 import { computeInvoice, formatScheduleLines, parseScheduleLines, WITHHOLDING_RATIOS } from '../../domain/invoiceMath';

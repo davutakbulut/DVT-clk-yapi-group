@@ -2,8 +2,8 @@ import NextLink from 'next/link';
 import { getTranslations } from 'next-intl/server';
 import { Button } from '@/components/ui/button';
 import { requireRole } from '@/core/auth';
-import { AdminPageHeader } from '@/modules/admin-shell';
-import { GoogleSyncPanel, TestimonialForm } from '@/modules/testimonials';
+import { AdminPageHeader } from '@/modules/admin-shell/admin';
+import { GoogleSyncPanel, TestimonialForm } from '@/modules/testimonials/admin';
 import { deleteTestimonial, moveTestimonial, setTestimonialStatus } from '@/modules/testimonials/actions';
 import { listSyncRuns, listTestimonialChoices, listTestimonialsForAdmin, readGooglePlaceSetting, type TestimonialStatusFilter } from '@/modules/testimonials/server';
 
