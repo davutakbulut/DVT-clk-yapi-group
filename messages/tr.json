@@ -2158,7 +2158,30 @@
     "projects": "Projeler",
     "blog": "Blog",
     "careers": "Kariyer",
-    "legal": "Yasal"
+    "legal": "Yasal",
+    "products": "Ürünler",
+    "configurator": "Konfigüratör",
+    "links": {
+      "home": "Ana sayfa",
+      "products": "Ürünler",
+      "configurator": "Konfigüratör",
+      "configuratorGuides": "Konfigüratör rehberleri",
+      "services": "Hizmetler",
+      "solutions": "Çözümler",
+      "pricing": "Fiyat rehberleri",
+      "reviews": "Müşteri yorumları",
+      "projects": "Projeler",
+      "blog": "Blog",
+      "faq": "Sık sorulan sorular",
+      "about": "Hakkımızda",
+      "team": "Ekibimiz",
+      "references": "Referanslarımız",
+      "certificates": "Belgelerimiz",
+      "careers": "Kariyer",
+      "contact": "İletişim",
+      "getQuote": "Teklif al",
+      "productCategories": "Ürün kategorileri"
+    }
   },
   "Consent": {
     "ariaLabel": "Çerez tercihleri",

@@ -4,7 +4,7 @@ import { getPathname } from '@/i18n/navigation';
 import { pickLocale } from '@/lib/localized';
 import { getCachedPostList } from '@/modules/blog';
 import { getCachedProjectList } from '@/modules/projects';
-import { getCachedProductList } from '@/modules/products';
+import { getCachedProductCategories, getCachedProductList } from '@/modules/products';
 import { getCachedServiceList } from '@/modules/services';
 import { getCachedSolutionList } from '@/modules/solutions';
 import { getPublicSettings } from '@/modules/site-settings';
@@ -13,7 +13,10 @@ export const revalidate = 3600;
 
 /** /llms.txt (02-SEO › AI görünürlüğü): site özeti + ana sayfalar + hizmetler + son yazılar; veritabanından, iki dilde. */
 export async function GET() {
-  const [settings, servicesTr, servicesEn, postsTr, solutionsTr, productsTr, projectsTr, lt, le, at, ae] = await Promise.all([getPublicSettings(), getCachedServiceList('tr'), getCachedServiceList('en'), getCachedPostList('tr'), getCachedSolutionList('tr'), getCachedProductList('tr'), getCachedProjectList('tr'), getTranslations({ locale: 'tr', namespace: 'Legal' }), getTranslations({ locale: 'en', namespace: 'Legal' }), getTranslations({ locale: 'tr', namespace: 'Admin' }), getTranslations({ locale: 'en', namespace: 'Admin' })]);
+  const [settings, servicesTr, servicesEn, postsTr, solutionsTr, productsTr, productsEn, catsTr, projectsTr, lt, le] = await Promise.all([getPublicSettings(), getCachedServiceList('tr'), getCachedServiceList('en'), getCachedPostList('tr'), getCachedSolutionList('tr'), getCachedProductList('tr'), getCachedProductList('en'), getCachedProductCategories('tr'), getCachedProjectList('tr'), getTranslations({ locale: 'tr', namespace: 'Legal' }), getTranslations({ locale: 'en', namespace: 'Legal' })]);
+  // ziyaretçiye görünen sayfa adları (Legal.links) — panel menü adları ("Talepler", "Leads") yapay zekâya yanlış sayfa adı veriyordu
+  const at = (k: string) => lt(`links.${k}` as never);
+  const ae = (k: string) => le(`links.${k}` as never);
   const origin = getSiteUrl().origin;
   const name = pickLocale(settings.siteName, 'tr', { fallback: 'tr' });
   const lines: string[] = [`# ${name}`, ''];
@@ -22,8 +25,9 @@ export async function GET() {
   if (descTr) lines.push(`> ${descTr}`, '');
   if (descEn) lines.push(`> ${descEn}`, '');
   const link = (href: Parameters<typeof getPathname>[0]['href'], locale: 'tr' | 'en') => `${origin}${getPathname({ href, locale })}`;
-  lines.push(`## ${lt('pages')} (TR)`, `- ${at('nav.home')}: ${link('/', 'tr')}`, `- ${at('nav.services')}: ${link('/services', 'tr')}`, `- ${at('nav.solutions')}: ${link('/solutions', 'tr')}`, `- ${at('nav.pricing')}: ${link('/pricing', 'tr')}`, `- ${at('nav.testimonials')}: ${link('/reviews', 'tr')}`, `- ${at('nav.projects')}: ${link('/projects', 'tr')}`, `- ${at('nav.blog')}: ${link('/blog', 'tr')}`, `- ${at('nav.faq')}: ${link('/faq', 'tr')}`, `- ${at('nav.leads')}: ${link('/contact', 'tr')}`, `- ${at('formSettings.title')}: ${link('/get-quote', 'tr')}`, '');
-  lines.push(`## ${le('pages')} (EN)`, `- ${ae('nav.home')}: ${link('/', 'en')}`, `- ${ae('nav.services')}: ${link('/services', 'en')}`, `- ${ae('nav.solutions')}: ${link('/solutions', 'en')}`, `- ${ae('nav.pricing')}: ${link('/pricing', 'en')}`, `- ${ae('nav.testimonials')}: ${link('/reviews', 'en')}`, `- ${ae('nav.projects')}: ${link('/projects', 'en')}`, `- ${ae('nav.blog')}: ${link('/blog', 'en')}`, `- ${ae('nav.leads')}: ${link('/contact', 'en')}`, '');
+  const PAGES = [['home', '/'], ['products', '/products'], ['configurator', '/configurator'], ['services', '/services'], ['solutions', '/solutions'], ['pricing', '/pricing'], ['projects', '/projects'], ['reviews', '/reviews'], ['blog', '/blog'], ['faq', '/faq'], ['about', '/about'], ['references', '/references'], ['certificates', '/certificates'], ['contact', '/contact'], ['getQuote', '/get-quote']] as const;
+  lines.push(`## ${lt('pages')} (TR)`, ...PAGES.map(([k, href]) => `- ${at(k)}: ${link(href, 'tr')}`), '');
+  lines.push(`## ${le('pages')} (EN)`, ...PAGES.map(([k, href]) => `- ${ae(k)}: ${link(href, 'en')}`), '');
   if (servicesTr.ok && servicesTr.data.length > 0) {
     lines.push(`## ${lt('services')}`);
     for (const s of servicesTr.data) lines.push(`- [${s.title}](${link({ pathname: '/services/[slug]', params: { slug: s.slug } }, 'tr')})${s.excerpt ? `: ${s.excerpt}` : ''}`);
@@ -36,17 +40,28 @@ export async function GET() {
   }
   // Faz 30 · AI görünürlük: çözümler, ürünler, projeler de listelenir (yalnız yayındakiler; veritabanından)
   if (solutionsTr.ok && solutionsTr.data.length > 0) {
-    lines.push(`## ${at('nav.solutions')}`);
+    lines.push(`## ${at('solutions')}`);
     for (const s of solutionsTr.data) lines.push(`- [${s.title}](${link({ pathname: '/solutions/[slug]', params: { slug: s.slug } }, 'tr')})${s.summary ? `: ${s.summary}` : ''}`);
     lines.push('');
   }
+  if (catsTr.ok && catsTr.data.length > 0) {
+    lines.push(`## ${at('productCategories')}`);
+    for (const c of catsTr.data) lines.push(`- [${c.name}](${link({ pathname: '/products/category/[slug]', params: { slug: c.slug } }, 'tr')})${c.description ? `: ${c.description}` : ''}`);
+    lines.push('');
+  }
+  // GEO: tüm yayındaki ürünler kısa açıklamalarıyla (yapay zekâ yanıtları ürün adını ve ne olduğunu buradan eşler)
   if (productsTr.ok && productsTr.data.length > 0) {
-    lines.push(`## ${at('nav.products')}`);
-    for (const p of productsTr.data.slice(0, 50)) lines.push(`- [${p.name}](${link({ pathname: '/products/[slug]', params: { slug: p.slug } }, 'tr')})`);
+    lines.push(`## ${at('products')}`);
+    for (const p of productsTr.data.slice(0, 300)) lines.push(`- [${p.name}](${link({ pathname: '/products/[slug]', params: { slug: p.slug } }, 'tr')})${p.shortDescription ? `: ${p.shortDescription}` : ''}`);
+    lines.push('');
+  }
+  if (productsEn.ok && productsEn.data.length > 0) {
+    lines.push(`## ${ae('products')}`);
+    for (const p of productsEn.data.slice(0, 300)) lines.push(`- [${p.name}](${link({ pathname: '/products/[slug]', params: { slug: p.slug } }, 'en')})${p.shortDescription ? `: ${p.shortDescription}` : ''}`);
     lines.push('');
   }
   if (projectsTr.ok && projectsTr.data.length > 0) {
-    lines.push(`## ${at('nav.projects')}`);
+    lines.push(`## ${at('projects')}`);
     for (const p of projectsTr.data.slice(0, 30)) lines.push(`- [${p.title}](${link({ pathname: '/projects/[slug]', params: { slug: p.slug } }, 'tr')})${p.excerpt ? `: ${p.excerpt}` : ''}`);
     lines.push('');
   }

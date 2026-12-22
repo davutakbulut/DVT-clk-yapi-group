@@ -5,6 +5,7 @@ import { Link, type AppHref } from '@/i18n/navigation';
 import type { Locale } from '@/i18n/routing';
 import { getCachedBlogCategories, getCachedPostList } from '@/modules/blog';
 import { getCachedJobPostings } from '@/modules/corporate';
+import { getCachedProductCategories, getCachedProductList } from '@/modules/products';
 import { getCachedProjectCategories, getCachedProjectList } from '@/modules/projects';
 import { getCachedServiceList } from '@/modules/services';
 import { getCachedLegalPages } from '@/modules/static-pages/server';
@@ -25,9 +26,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function SitemapPage({ params }: Props) {
   const { locale } = await params;
   setRequestLocale(locale as Locale);
-  const [t, tn, services, projects, projectCats, posts, blogCats, jobs, legal] = await Promise.all([
+  const [t, tc, services, projects, projectCats, posts, blogCats, jobs, legal, products, productCats] = await Promise.all([
     getTranslations('Legal'),
-    getTranslations('Admin'),
+    getTranslations('Configurator'),
     getCachedServiceList(locale),
     getCachedProjectList(locale),
     getCachedProjectCategories(locale),
@@ -35,21 +36,44 @@ export default async function SitemapPage({ params }: Props) {
     getCachedBlogCategories(locale),
     getCachedJobPostings(locale),
     getCachedLegalPages(),
+    getCachedProductList(locale),
+    getCachedProductCategories(locale),
   ]);
-  const nav = (key: string) => tn(`nav.${key}` as never);
+  // ziyaretçiye görünen sayfa adları (Legal.links); panel menü adları ("Talepler", "Teklif Formu Seçenekleri") burada kullanılmaz
+  const nav = (key: string) => t(`links.${key}` as never);
+  const KINDS = [['hall', '/configurator/hall'], ['multiStorey', '/configurator/multi-storey'], ['cladding', '/configurator/cladding'], ['mezzanine', '/configurator/mezzanine'], ['fence', '/configurator/fence'], ['drywall', '/configurator/drywall']] as const;
   type Group = { readonly title: string; readonly links: readonly { readonly href: AppHref; readonly label: string }[] };
   const groups: Group[] = [
     {
       title: t('pages'),
       links: [
         { href: '/' as AppHref, label: nav('home') },
-        { href: '/about' as AppHref, label: tn('corporate.team.title') },
-        { href: '/team' as AppHref, label: tn('nav.team') },
-        { href: '/references' as AppHref, label: tn('nav.references') },
-        { href: '/certificates' as AppHref, label: tn('nav.certificates') },
-        { href: '/faq' as AppHref, label: tn('nav.faq') },
-        { href: '/contact' as AppHref, label: tn('nav.leads') },
-        { href: '/get-quote' as AppHref, label: tn('formSettings.title') },
+        { href: '/about' as AppHref, label: nav('about') },
+        { href: '/team' as AppHref, label: nav('team') },
+        { href: '/references' as AppHref, label: nav('references') },
+        { href: '/certificates' as AppHref, label: nav('certificates') },
+        { href: '/solutions' as AppHref, label: nav('solutions') },
+        { href: '/pricing' as AppHref, label: nav('pricing') },
+        { href: '/reviews' as AppHref, label: nav('reviews') },
+        { href: '/faq' as AppHref, label: nav('faq') },
+        { href: '/contact' as AppHref, label: nav('contact') },
+        { href: '/get-quote' as AppHref, label: nav('getQuote') },
+      ],
+    },
+    {
+      title: t('products'),
+      links: [
+        { href: '/products' as AppHref, label: nav('products') },
+        ...(productCats.ok ? productCats.data.map((c) => ({ href: { pathname: '/products/category/[slug]', params: { slug: c.slug } } as AppHref, label: c.name })) : []),
+        ...(products.ok ? products.data.map((p) => ({ href: { pathname: '/products/[slug]', params: { slug: p.slug } } as AppHref, label: p.name })) : []),
+      ],
+    },
+    {
+      title: t('configurator'),
+      links: [
+        { href: '/configurator' as AppHref, label: nav('configurator') },
+        ...KINDS.map(([key, href]) => ({ href: href as AppHref, label: tc(`types.${key}.title` as never) })),
+        { href: '/configurator-guide' as AppHref, label: nav('configuratorGuides') },
       ],
     },
     { title: t('services'), links: [{ href: '/services' as AppHref, label: nav('services') }, ...(services.ok ? services.data.map((s) => ({ href: { pathname: '/services/[slug]', params: { slug: s.slug } } as AppHref, label: s.title })) : [])] },

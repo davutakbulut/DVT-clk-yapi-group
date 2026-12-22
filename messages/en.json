@@ -2158,7 +2158,30 @@
     "projects": "Projects",
     "blog": "Blog",
     "careers": "Careers",
-    "legal": "Legal"
+    "legal": "Legal",
+    "products": "Products",
+    "configurator": "Configurator",
+    "links": {
+      "home": "Home",
+      "products": "Products",
+      "configurator": "Configurator",
+      "configuratorGuides": "Configurator guides",
+      "services": "Services",
+      "solutions": "Solutions",
+      "pricing": "Price guides",
+      "reviews": "Customer reviews",
+      "projects": "Projects",
+      "blog": "Blog",
+      "faq": "Frequently asked questions",
+      "about": "About us",
+      "team": "Our team",
+      "references": "References",
+      "certificates": "Certificates",
+      "careers": "Careers",
+      "contact": "Contact",
+      "getQuote": "Get a quote",
+      "productCategories": "Product categories"
+    }
   },
   "Consent": {
     "ariaLabel": "Cookie preferences",
