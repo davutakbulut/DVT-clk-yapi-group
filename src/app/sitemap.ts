@@ -4,6 +4,7 @@ import { getPathname, type AppHref } from '@/i18n/navigation';
 import { routing, type Locale } from '@/i18n/routing';
 import { getCachedBlogCategories, getCachedBlogTags, getCachedPostList } from '@/modules/blog';
 import { getCachedJobPostings } from '@/modules/corporate';
+import { getCachedProductCategories, getCachedProductList } from '@/modules/products';
 import { getCachedProjectCategories, getCachedProjectList } from '@/modules/projects';
 import { getCachedServiceList } from '@/modules/services';
 import { getCachedPriceGuideList } from '@/modules/pricing';
@@ -14,7 +15,15 @@ import { getCachedLegalPages } from '@/modules/static-pages/server';
 // 02-SEO: veritabanından, her URL tam dil kümesiyle (alternates.languages → xhtml:link). Çevrilmemiş dil YAZILMAZ.
 const STATIC: readonly { readonly href: AppHref; readonly priority: number; readonly changeFrequency: MetadataRoute.Sitemap[number]['changeFrequency'] }[] = [
   { href: '/', priority: 1, changeFrequency: 'weekly' },
+  { href: '/products', priority: 0.9, changeFrequency: 'weekly' },
   { href: '/services', priority: 0.9, changeFrequency: 'weekly' },
+  { href: '/configurator', priority: 0.8, changeFrequency: 'monthly' },
+  { href: '/configurator/hall', priority: 0.7, changeFrequency: 'monthly' },
+  { href: '/configurator/multi-storey', priority: 0.7, changeFrequency: 'monthly' },
+  { href: '/configurator/cladding', priority: 0.7, changeFrequency: 'monthly' },
+  { href: '/configurator/mezzanine', priority: 0.7, changeFrequency: 'monthly' },
+  { href: '/configurator/fence', priority: 0.7, changeFrequency: 'monthly' },
+  { href: '/configurator/drywall', priority: 0.7, changeFrequency: 'monthly' },
   { href: '/solutions', priority: 0.8, changeFrequency: 'monthly' },
   { href: '/configurator-guide', priority: 0.8, changeFrequency: 'monthly' },
   { href: '/pricing', priority: 0.8, changeFrequency: 'weekly' },
@@ -74,6 +83,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     }
   };
 
+  await byId(getCachedProductList, '/products/[slug]', 0.8, 'weekly');
+  await byId(getCachedProductCategories, '/products/category/[slug]', 0.7, 'weekly');
   await byId(getCachedServiceList, '/services/[slug]', 0.8, 'monthly');
   await byId(getCachedSolutionList, '/solutions/[slug]', 0.7, 'monthly');
   await byId(getCachedGuideList, '/configurator-guide/[slug]', 0.8, 'monthly');
