@@ -1,7 +1,6 @@
-# Ürün meta açıklaması taslakları (onay bekliyor)
+# Ürün meta açıklamaları — 1. ve 2. bölüm uygulandı (22 Aralık 2026)
 
-> Hazırlanma: 22 Aralık 2026 · SEO denetimi madde 5. **Onaylanmadan veritabanına yazılmaz** (K-08: makine taslağı + insan onayı).
-> Onaylanınca bir migration ile `products.seo_description` alanına yazılır; panelde Ürünler → SEO sekmesinden sonradan değiştirilebilir.
+> SEO denetimi madde 5. Ürün sahibinin onayıyla (K-08) `db/migrations/0008_product_seo_descriptions.sql` ile `products.seo_description` alanına yazıldı; panelde Ürünler → SEO sekmesinden değiştirilebilir. 3. bölüm (ad/yazım hataları) panelden düzeltilecek.
 
 ## 1. İngilizce SEO açıklamaları (64 ürün)
 
