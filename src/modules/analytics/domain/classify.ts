@@ -1,4 +1,5 @@
 import { z } from 'zod';
+export { detectDevice, rateVital } from './device';
 
 /** Referrer türü (06-ANALYTICS "AI kaynaklı trafik"): host'a göre; UTM varsa reklam/e-posta öne geçer. */
 export type ReferrerKind = 'direct' | 'search' | 'social' | 'ai' | 'referral' | 'ads' | 'email';
@@ -28,11 +29,6 @@ function hostOf(url: string | null | undefined): string | null {
   }
 }
 
-export function detectDevice(width: number): 'mobile' | 'tablet' | 'desktop' {
-  if (width < 768) return 'mobile';
-  if (width < 1120) return 'tablet';
-  return 'desktop';
-}
 
 const BOT_RE = /bot|crawl|spider|slurp|headless|lighthouse|pagespeed|preview|monitor|curl|wget|python-requests|facebookexternalhit|embedly|quora link|pinterestbot|bitlybot|playwright/i;
 /** Bot trafiği yazılmadan süzülür; test tarayıcıları E2E'de `?e2e_track=1` ile açıkça izin alır. */
@@ -83,8 +79,3 @@ export const collectSchema = z.object({
 export type CollectBatch = z.infer<typeof collectSchema>;
 
 /** Web Vitals eşikleri (web.dev): iyi / iyileştirilmeli / kötü. */
-export function rateVital(metric: 'LCP' | 'CLS' | 'INP' | 'TTFB' | 'FCP', value: number): 'good' | 'needs_improvement' | 'poor' {
-  const t: Record<typeof metric, [number, number]> = { LCP: [2500, 4000], CLS: [0.1, 0.25], INP: [200, 500], TTFB: [800, 1800], FCP: [1800, 3000] };
-  const [good, poor] = t[metric];
-  return value <= good ? 'good' : value <= poor ? 'needs_improvement' : 'poor';
-}

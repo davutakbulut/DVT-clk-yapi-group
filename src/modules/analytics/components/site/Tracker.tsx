@@ -3,7 +3,7 @@
 import { usePathname } from 'next/navigation';
 import { useEffect, useRef } from 'react';
 import { readConsentFromDocument } from '@/modules/consent';
-import { detectDevice, rateVital } from '../../domain/classify';
+import { detectDevice, rateVital } from '../../domain/device';
 
 interface Props {
   readonly locale: string;

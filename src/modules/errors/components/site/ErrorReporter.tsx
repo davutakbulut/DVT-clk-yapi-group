@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect } from 'react';
-import { createClientDedupe } from '../../domain/errorReport';
+import { createClientDedupe } from '../../domain/clientDedupe';
 
 /** Tarayıcı hataları: window.onerror + yakalanmamış promise reddi → /api/errors (sayfa başına ≤ 5, aynı mesaj bir kez). Kişisel veri yok. */
 export function ErrorReporter() {

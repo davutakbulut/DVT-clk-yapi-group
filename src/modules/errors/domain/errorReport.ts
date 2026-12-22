@@ -1,4 +1,5 @@
 import { z } from 'zod';
+export { createClientDedupe } from './clientDedupe';
 
 /** /api/errors paketi (istemci penceresi, sunucu logger'ı, 404 sayfası, CSP raporu hepsi buraya iner). */
 export const errorReportSchema = z.object({
@@ -32,12 +33,3 @@ export function cspReportToError(body: unknown): ErrorReport | null {
   return { source: 'client', module: 'csp', level: 'warn', code: 'csp', message: `CSP: ${directive} engelledi: ${blocked}`, ...(path ? { path } : {}), context: { directive, blocked } };
 }
 
-/** Tarayıcı hata yakalayıcısı için: sayfa başına en çok N rapor, aynı mesaj bir kez. */
-export function createClientDedupe(limit = 5) {
-  const seen = new Set<string>();
-  return (message: string): boolean => {
-    if (seen.size >= limit || seen.has(message)) return false;
-    seen.add(message);
-    return true;
-  };
-}
