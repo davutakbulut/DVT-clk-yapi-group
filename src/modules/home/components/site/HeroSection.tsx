@@ -35,7 +35,9 @@ export async function HeroSection({ locale, siteName }: Props) {
   const lede = pickLocale(hero?.subheadline, locale) || t('underConstruction');
   const ctaLabel = pickLocale(hero?.ctaLabel, locale);
   const ctaPath = hero?.ctaPath && hero.ctaPath in routing.pathnames ? hero.ctaPath : null;
-  const video = url(hero?.desktopVideo) ?? url(hero?.mobileVideo);
+  const desktopVideo = url(hero?.desktopVideo);
+  const mobileVideo = url(hero?.mobileVideo);
+  const video = desktopVideo ?? mobileVideo;
   const poster = url(hero?.desktopPoster) ?? url(hero?.mobilePoster);
   const paths = copy.paths.map((p, i) => ({ href: PATH_ANCHORS[i] ?? PATH_ANCHORS[1], tag: L(p.tag), title: L(p.title), text: L(p.text) })).filter((p) => p.title).slice(0, 2);
   const eyebrow = L(copy.eyebrow);
@@ -47,7 +49,11 @@ export async function HeroSection({ locale, siteName }: Props) {
       {video ? (
         <div className="home-hero-media" aria-hidden="true">
           {/* Dekoratif arka plan: ses yok, metin yok; reduced-motion'da CSS gizler, poster kalır */}
-          <video className="home-hero-video" src={video} poster={poster ?? undefined} autoPlay muted loop playsInline preload="metadata" tabIndex={-1} />
+          <video className="home-hero-video" poster={poster ?? undefined} autoPlay muted loop playsInline preload="metadata" tabIndex={-1}>
+            {/* telefonda dikey mobil video (panelde ayrı yüklenir); media'yı tanımayan eski tarayıcı ilk kaynağı, yani masaüstünü alır */}
+            {desktopVideo && mobileVideo ? <source src={desktopVideo} media="(min-width: 768px)" /> : null}
+            <source src={mobileVideo ?? video} />
+          </video>
           {/* eslint-disable-next-line @next/next/no-img-element -- Storage poster, reduced-motion yedeği */}
           {poster ? <img className="home-hero-poster" src={poster} alt="" /> : null}
         </div>
