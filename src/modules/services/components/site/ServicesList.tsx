@@ -59,7 +59,7 @@ export async function ServicesList({ locale }: { readonly locale: string }) {
       {groups.map((g) => (
         <section key={g.key} className="page-block" id={g.key} aria-labelledby={`g-${g.key}`}>
           <div className="ghead">
-            <h2 id={`g-${g.key}`} className="page-block-title"><span className="label-mono gnum text-[var(--color-accent-text)]">{String(g.i + 1).padStart(2, '0')}</span>{g.copy ? L(g.copy.title) : ''}</h2>
+            <h2 id={`g-${g.key}`} className="page-block-title"><span className="label-mono gnum text-[var(--color-accent-text)]" aria-hidden="true">{String(g.i + 1).padStart(2, '0')}</span>{g.copy ? L(g.copy.title) : ''}</h2>
             {g.copy && L(g.copy.lede) ? <p>{L(g.copy.lede)}</p> : null}
           </div>
           {g.key === 'engineering' ? (

@@ -9,7 +9,8 @@ export function PageHero({ eyebrow, title, lede, children, compact = false }: { 
     <header className="page-hero">
       <p className="label-mono text-[var(--color-accent-text)]">{eyebrow}</p>
       <div className="page-hero-row">
-        <h1 className={compact ? 'page-hero-title page-hero-title-md' : 'page-hero-title'}>{title.split('\n').map((l, i) => (i === 0 ? l : <span key={i}><br />{l}</span>))}</h1>
+        {/* satır arası boşluk: <br> erişilebilir adda boşluk sayılmaz ("Projedenmontaja") */}
+        <h1 className={compact ? 'page-hero-title page-hero-title-md' : 'page-hero-title'}>{title.split('\n').map((l, i) => (i === 0 ? l : <span key={i}> <br />{l}</span>))}</h1>
         {lede ? <p className="page-hero-lede">{lede}</p> : null}
       </div>
       {children}
@@ -48,7 +49,7 @@ export function CtaBand({ title, lede, primaryLabel, phone, phoneLabel }: { read
   return (
     <section className="cta-band" data-on-dark="">
       <div>
-        <h2 className="cta-band-title">{title.split('\n').map((l, i) => (i === 0 ? l : <span key={i}><br />{l}</span>))}</h2>
+        <h2 className="cta-band-title">{title.split('\n').map((l, i) => (i === 0 ? l : <span key={i}> <br />{l}</span>))}</h2>
         {lede ? <p className="cta-band-lede">{lede}</p> : null}
       </div>
       <div className="cta-band-acts">

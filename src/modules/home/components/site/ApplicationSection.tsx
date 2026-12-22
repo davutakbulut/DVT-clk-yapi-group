@@ -39,7 +39,7 @@ export async function ApplicationSection({ locale, index = '02' }: { readonly lo
     <section id="uygulama" className="border-t border-[var(--color-border)]" aria-labelledby="application-title">
       <Container className="grid gap-10 py-[var(--section-y)]">
         <div className="flex flex-wrap items-end justify-between gap-6">
-          <SectionHeading index={index} kicker={t('servicesKicker')} title={<span id="application-title">{title.split('\n').map((l, i) => (i === 0 ? l : <span key={i}><br />{l}</span>))}</span>} lead={L(copy.lede) || undefined} />
+          <SectionHeading index={index} kicker={t('servicesKicker')} title={<span id="application-title">{title.split('\n').map((l, i) => (i === 0 ? l : <span key={i}> <br />{l}</span>))}</span>} lead={L(copy.lede) || undefined} />
           <Button href="/services" variant="ghost">{t('allServices')}</Button>
         </div>
         <Link href={{ pathname: '/services/[slug]', params: { slug: feature.slug } }} className="home-feature" data-on-dark="">

@@ -19,7 +19,7 @@ export async function ConfiguratorSection({ locale, index = '04' }: { readonly l
     <section className="border-t border-[var(--color-border)]" aria-labelledby="configurator-title">
       <Container className="home-cfg py-[var(--section-y)]">
         <div className="grid gap-8">
-          <SectionHeading index={index} kicker={t('configuratorKicker')} title={<span id="configurator-title">{title.split('\n').map((l, i) => (i === 0 ? l : <span key={i}><br />{l}</span>))}</span>} lead={L(copy.lede) || undefined} />
+          <SectionHeading index={index} kicker={t('configuratorKicker')} title={<span id="configurator-title">{title.split('\n').map((l, i) => (i === 0 ? l : <span key={i}> <br />{l}</span>))}</span>} lead={L(copy.lede) || undefined} />
           <div><Button href="/configurator">{L(copy.button) || t('openConfigurator')}</Button></div>
         </div>
         <ul className="home-cfg-list">

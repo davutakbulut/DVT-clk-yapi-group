@@ -40,7 +40,7 @@ export async function MaterialsSection({ locale, index = '01' }: { readonly loca
     <section id="malzeme" className="border-t border-[var(--color-border)]" aria-labelledby="materials-title">
       <Container className="grid gap-10 py-[var(--section-y)]">
         <div className="flex flex-wrap items-end justify-between gap-6">
-          <SectionHeading index={index} kicker={t('materialsKicker')} title={<span id="materials-title">{title.split('\n').map((l, i) => (i === 0 ? l : <span key={i}><br />{l}</span>))}</span>} lead={L(copy.lede) || undefined} />
+          <SectionHeading index={index} kicker={t('materialsKicker')} title={<span id="materials-title">{title.split('\n').map((l, i) => (i === 0 ? l : <span key={i}> <br />{l}</span>))}</span>} lead={L(copy.lede) || undefined} />
           <Button href="/products" variant="ghost">{t('allProducts')}</Button>
         </div>
         <ul className="home-cats">
