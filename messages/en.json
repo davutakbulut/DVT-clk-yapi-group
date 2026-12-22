@@ -1994,7 +1994,8 @@
       "design": "Design"
     },
     "stats": "In numbers",
-    "ctaMore": "Get a quote"
+    "ctaMore": "Get a quote",
+    "categoryMetaTitle": "{name} Projects"
   },
   "Blog": {
     "title": "Blog",

@@ -1994,7 +1994,8 @@
       "design": "Tasarım"
     },
     "stats": "Rakamlarla",
-    "ctaMore": "Teklif al"
+    "ctaMore": "Teklif al",
+    "categoryMetaTitle": "{name} Projelerimiz"
   },
   "Blog": {
     "title": "Blog",

@@ -45,7 +45,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale, slug } = await params;
   const category = await findCategory(locale, slug);
   if (!category) return {};
-  return { title: category.name, description: category.description || undefined, alternates: buildAlternates(locale as Locale, await alternates(category.id)) };
+  // aynı adlı hizmet sayfasıyla (ör. "Kentsel Dönüşüm") başlık çakışmasın
+  const t = await getTranslations({ locale: locale as Locale, namespace: 'Projects' });
+  return { title: t('categoryMetaTitle', { name: category.name }), description: category.description || undefined, alternates: buildAlternates(locale as Locale, await alternates(category.id)) };
 }
 
 export default async function ProjectCategoryPage({ params }: Props) {
