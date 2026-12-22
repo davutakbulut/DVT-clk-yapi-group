@@ -69,6 +69,7 @@ test.describe('ürün seçici (kutu profil)', () => {
     await page.goto('/tr/urunler/dkp-sac');
     const plate = page.locator('.pcfg');
     if ((await plate.count()) === 0) test.skip(true, 'dkp-sac ürünü bu veritabanında yok');
+    await expect(plate).toHaveCount(1); // yük altında kısa süreli çift DOM (configurator-save ile aynı) → tekleşene dek bekle
     // DKP 0,4 mm: 3,14 kg/m² × 1000×2000 × 2 adet = 13 kg (yuvarlak)
     await plate.getByRole('group', { name: 'Kalınlık (mm)' }).getByRole('button', { name: '0,4', exact: true }).click();
     await plate.getByLabel('Plaka ebadı').selectOption('1000x2000');
