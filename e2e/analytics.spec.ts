@@ -36,7 +36,12 @@ test.describe('izleyici', () => {
       await page.waitForLoadState('networkidle');
       const beacon = page.waitForResponse((r) => r.url().includes('/api/analytics/collect') && r.status() === 204, { timeout: 20_000 });
       await page.getByRole('link', { name: 'Hizmetler', exact: true }).first().click().catch(() => page.goto('/tr/hizmetler?e2e_track=1'));
-      await page.evaluate(() => document.dispatchEvent(new Event('visibilitychange')));
+      // Sekme gizlenir (kullanıcı sekme değiştirir) → izleyici paketi HEMEN yollar; ara gönderim 30 sn (K-104), beklemek 20 sn'yi aşardı
+      await page.waitForTimeout(500);
+      await page.evaluate(() => {
+        Object.defineProperty(document, 'visibilityState', { value: 'hidden', configurable: true });
+        document.dispatchEvent(new Event('visibilitychange'));
+      });
       await beacon.catch(() => undefined);
       await context.clearCookies();
 
