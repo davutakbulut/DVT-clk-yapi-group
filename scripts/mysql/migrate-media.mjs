@@ -49,14 +49,14 @@ let failed = 0;
 let bytes = 0;
 const pending = [...files.values()].filter((f) => !done.has(`${f.bucket}/${f.path}`));
 console.log(`${files.size} dosya, ${pending.length} taşınacak${dry ? ' (deneme)' : ''}`);
-for (const f of pending) {
+async function moveOne(f) {
   const root = ROOT[f.bucket];
   if (!root || !/^[A-Za-z0-9._/-]+$/.test(f.path) || f.path.includes('..')) {
     console.log(`ATLANDI (bilinmeyen depo ya da güvensiz yol): ${f.bucket}/${f.path}`);
     failed++;
-    continue;
+    return;
   }
-  if (dry) continue;
+  if (dry) return;
   try {
     const src = f.bucket === 'media' ? `${SUPA}/storage/v1/object/public/media/${f.path}` : `${SUPA}/storage/v1/object/${f.bucket}/${f.path}`;
     const res = await fetch(src, { headers: f.bucket === 'media' ? {} : { Authorization: `Bearer ${SECRET}`, apikey: SECRET } });
@@ -81,5 +81,11 @@ for (const f of pending) {
     console.log(`HATA ${f.bucket}/${f.path}: ${e.message}`);
   }
 }
+
+// Eşzamanlı 6 iş: tek tek yükleme dosya başına ~15 sn sürüyordu (cPanel API turu); sıra önemsiz, durum dosyası tek iş parçacığında yazılır
+const queue = [...pending];
+await Promise.all(Array.from({ length: 6 }, async () => {
+  while (queue.length) await moveOne(queue.shift());
+}));
 console.log(`Bitti: ${moved} taşındı (${(bytes / 1048576).toFixed(1)} MB), ${failed} hata`);
 process.exit(failed ? 1 : 0);
