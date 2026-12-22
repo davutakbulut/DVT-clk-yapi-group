@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { hasLocale, NextIntlClientProvider } from 'next-intl';
-import { getTranslations, setRequestLocale } from 'next-intl/server';
+import { getMessages, getTranslations, setRequestLocale } from 'next-intl/server';
 import type { ReactNode } from 'react';
 import { getSiteUrl } from '@/core/config/site';
 import { getDefaultOgImage, getPublicSettings } from '@/modules/site-settings';
@@ -53,11 +53,13 @@ export default async function LocaleLayout({ children, params }: Props) {
   const { locale } = await params;
   if (!hasLocale(routing.locales, locale)) notFound();
   setRequestLocale(locale);
+  // Panel metinleri (Admin, ~%55) ziyaretçi sayfalarının istemci paketine girmez; /admin kendi sağlayıcısını kurar
+  const messages = Object.fromEntries(Object.entries(await getMessages()).filter(([ns]) => ns !== 'Admin'));
 
   return (
     <html lang={locale} data-surface="site" className={fontClassNames} suppressHydrationWarning>
       <body>
-        <NextIntlClientProvider>{children}</NextIntlClientProvider>
+        <NextIntlClientProvider messages={messages}>{children}</NextIntlClientProvider>
       </body>
     </html>
   );
