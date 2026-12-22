@@ -3,9 +3,10 @@ import { notFound } from 'next/navigation';
 import { getFormatter, getTranslations } from 'next-intl/server';
 import { Button } from '@/components/ui/button';
 import { requireRole } from '@/core/auth';
-import { AdminPageHeader, FormSection } from '@/modules/admin-shell';
+import { AdminPageHeader, FormSection } from '@/modules/admin-shell/admin';
 import { archiveConfiguration, convertConfigurationToSale } from '@/modules/configurator/actions';
 import { getConfigurationForAdmin, parseSavedParams } from '@/modules/configurator/server';
+import { bomGroupLabel, type EngineT } from '@/modules/configurator';
 
 /** Gönderim detayı: ölçüler, güncel sürüm metrajı, sürüm geçmişi, talep/satış bağlantıları, satışa dönüştür (talebi olan), arşivle. */
 export default async function ConfigurationDetailPage({ params }: { readonly params: Promise<{ id: string }> }) {
@@ -19,7 +20,7 @@ export default async function ConfigurationDetailPage({ params }: { readonly par
   // K-110: params = {kind, state}; eski hol kayıtları kısa anahtarlı — parseSavedParams ikisini de okur
   const { kind, raw } = parseSavedParams(c.params);
   const dims = Object.entries(raw).filter(([, v]) => typeof v === 'number').map(([k, v]) => `${k}: ${format.number(Number(v), { maximumFractionDigits: 2 })}`).join(' · ');
-  const groupLabel = (g: string) => { try { return (te as unknown as (k: string) => string)(`${kind}.bom.${g}`); } catch { return g; } };
+  const groupLabel = (g: string) => bomGroupLabel(te as unknown as EngineT, kind, g);
   return (
     <div className="grid gap-6">
       <AdminPageHeader title={`${c.ref_code} · ${c.name || t('configurations.title')}`} lead={`${t(`configurations.statuses.${c.status as 'saved'}`)} · v${c.current_version} · ${c.owner}`} action={{ href: '/admin/configurator', label: t('form.back') }} />

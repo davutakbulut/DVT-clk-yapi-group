@@ -3,7 +3,7 @@ import { notFound } from 'next/navigation';
 import { getFormatter, getTranslations, setRequestLocale } from 'next-intl/server';
 import type { Locale } from '@/i18n/routing';
 import { pickLocale } from '@/lib/localized';
-import { PrintButton } from '@/modules/configurator';
+import { PrintButton, bomGroupLabel, type EngineT } from '@/modules/configurator';
 import { getConfigurationByToken, parseSavedParams } from '@/modules/configurator/server';
 import { getPublicSettings } from '@/modules/site-settings';
 
@@ -25,8 +25,7 @@ export default async function PrintConfigurationPage({ params }: Props) {
   const disclaimer = pickLocale(settings.configuratorDisclaimer, locale, { fallback: 'tr' });
   const { kind, raw } = parseSavedParams(config.params);
   const dims = Object.entries(raw).filter(([, v]) => typeof v === 'number').map(([k, v]) => `${k}: ${format.number(Number(v), { maximumFractionDigits: 2 })}`).join(' · ');
-  // Kalem adı: Engine.<kind>.bom.<key> varsa çevrilir, yoksa kayıttaki anahtar olduğu gibi (eski kayıtlar)
-  const label = (g: string) => { try { return (te as unknown as (k: string) => string)(`${kind}.bom.${g}`); } catch { return g; } };
+  const label = (g: string) => bomGroupLabel(te as unknown as EngineT, kind, g);
   return (
     <article className="configurator-print">
       <header className="grid gap-1">
