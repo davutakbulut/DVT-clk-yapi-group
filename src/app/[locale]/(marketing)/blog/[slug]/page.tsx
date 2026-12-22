@@ -10,7 +10,7 @@ import { getPathname, type AppHref } from '@/i18n/navigation';
 import { RouteAlternates } from '@/i18n/RouteAlternates';
 import { routing, type Locale } from '@/i18n/routing';
 import { getCachedPostBySlug, getCachedPostList, getCachedPostSlugs, PostDetail, resolveOldPostSlug, type PostDetailData } from '@/modules/blog';
-import { moduleEnabled } from '@/modules/site-settings';
+import { getDefaultOgImage, moduleEnabled } from '@/modules/site-settings';
 import { isPublicSlug } from '@/lib/slugify';
 
 interface Props {
@@ -39,12 +39,14 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!post) return {};
   const env = readMediaEnv();
   const og = post.seo.ogImage ?? post.cover;
+  // kapaksız yazı: openGraph burada ezildiği için düzenin varsayılan görseli kendiliğinden gelmez → açıkça eklenir
+  const fallback = og ? null : await getDefaultOgImage();
   return {
     title: post.seo.title || post.title,
     description: post.seo.description || post.excerpt || undefined,
     robots: post.seo.noindex ? { index: false, follow: true } : undefined,
     alternates: { ...buildAlternates(locale as Locale, hrefs(post)), ...(post.seo.canonicalUrl ? { canonical: post.seo.canonicalUrl } : {}) },
-    openGraph: { type: 'article', publishedTime: post.publishedAt ?? undefined, modifiedTime: post.updatedAt || undefined, ...(og && env.ok ? { images: [{ url: publicStorageUrl(env.data.url, og), width: og.width ?? undefined, height: og.height ?? undefined }] } : {}) },
+    openGraph: { type: 'article', publishedTime: post.publishedAt ?? undefined, modifiedTime: post.updatedAt || undefined, ...(og && env.ok ? { images: [{ url: publicStorageUrl(env.data.url, og), width: og.width ?? undefined, height: og.height ?? undefined }] } : fallback && env.ok ? { images: [{ url: publicStorageUrl(env.data.url, { bucket: 'media', path: fallback.path }), width: fallback.width ?? undefined, height: fallback.height ?? undefined }] } : {}) },
   };
 }
 

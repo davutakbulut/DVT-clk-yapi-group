@@ -20,3 +20,20 @@ async function fetchPublicSettings(): Promise<Result<PublicSettings>> {
 }
 
 export const getCachedPublicSettings = cached(fetchPublicSettings, ['site-settings', 'public'], { tags: [CACHE_TAGS.siteSettings] });
+
+export interface OgImage {
+  readonly path: string;
+  readonly width: number | null;
+  readonly height: number | null;
+}
+
+/** Varsayılan paylaşım görseli (seo.default_og_media_id): görseli olmayan sayfaların og:image'ı. */
+async function fetchMediaRef(id: string): Promise<Result<OgImage | null>> {
+  const client = createPublicClient();
+  if (!client.ok) return client;
+  const { data, error } = await client.data.from('media_library').select('storage_path, width, height').eq('id', id).maybeSingle();
+  if (error) return err(appError('external_service', error.message, { module: MODULE }));
+  return ok(data ? { path: data.storage_path, width: data.width, height: data.height } : null);
+}
+
+export const getCachedMediaRef = cached(fetchMediaRef, ['site-settings', 'media-ref'], { tags: [CACHE_TAGS.siteSettings, CACHE_TAGS.media] });
