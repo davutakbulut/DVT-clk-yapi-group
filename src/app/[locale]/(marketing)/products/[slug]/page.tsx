@@ -79,10 +79,16 @@ export default async function ProductPage({ params }: Props) {
       manufacturer: { '@id': organizationId() },
       category: product.category?.name,
       ...(product.variants.some((v) => v.stockCode) ? { sku: product.variants.find((v) => v.stockCode)?.stockCode } : {}),
+      // GEO: teknik özellik tablosu makine okunur (ölçü, malzeme, standart) — arama motoru ve yapay zekâ yanıtları buradan okur
+      ...(product.specs.length > 0
+        ? { additionalProperty: product.specs.filter((sp) => sp.name && sp.value).slice(0, 40).map((sp) => ({ '@type': 'PropertyValue', name: sp.name, value: sp.value, ...(sp.unit ? { unitText: sp.unit } : {}) })) }
+        : {}),
     },
     breadcrumbList([{ name: t('home'), href: '/' }, { name: t('title'), href: '/products' }, ...(product.category ? [{ name: product.category.name, href: { pathname: '/products/category/[slug]', params: { slug: product.category.slug } } as AppHref }] : []), { name: product.name, href: self }], locale as Locale),
     // 02-SEO: Review/AggregateRating yalnız bu ürüne bağlı yorumlarla (Offer yine yok, K-27)
     ...reviewJsonLd(reviews, { id: `${absoluteUrl(self, locale as Locale)}#product`, type: 'Product' }),
+    // 02-SEO: sayfadaki SSS bölümü FAQPage olarak da işaretlenir (çözüm/rehber sayfalarıyla aynı kalıp)
+    ...(product.faqs.length > 0 ? [{ '@type': 'FAQPage', mainEntity: product.faqs.map((f) => ({ '@type': 'Question', name: f.question, acceptedAnswer: { '@type': 'Answer', text: f.answer } })) }] : []),
   ];
   return (
     <RouteAlternates value={{ hrefs: hrefs(product), fallback: '/products' }}>
