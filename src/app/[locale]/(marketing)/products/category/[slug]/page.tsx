@@ -7,7 +7,8 @@ import { buildAlternates } from '@/i18n/alternates';
 import type { AppHref } from '@/i18n/navigation';
 import { RouteAlternates } from '@/i18n/RouteAlternates';
 import { routing, type Locale } from '@/i18n/routing';
-import { getCachedProductCategories, ProductsList } from '@/modules/products';
+import { getCachedProductCategories } from '@/modules/products';
+import { ProductsList } from '@/modules/products/pages';
 import { moduleEnabled } from '@/modules/site-settings';
 
 interface Props {

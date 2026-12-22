@@ -10,7 +10,8 @@ import { getPathname, type AppHref } from '@/i18n/navigation';
 import { RouteAlternates } from '@/i18n/RouteAlternates';
 import { routing, type Locale } from '@/i18n/routing';
 import { getCachedTestimonialsFor, reviewJsonLd, TestimonialsFor } from '@/modules/testimonials';
-import { getCachedProductBySlug, getCachedProductList, getCachedProductSlugs, ProductDetail, resolveOldProductSlug, type ProductDetailData } from '@/modules/products';
+import { getCachedProductBySlug, getCachedProductList, getCachedProductSlugs, resolveOldProductSlug, type ProductDetailData } from '@/modules/products';
+import { ProductDetail } from '@/modules/products/pages';
 import { moduleEnabled } from '@/modules/site-settings';
 import { isPublicSlug } from '@/lib/slugify';
 

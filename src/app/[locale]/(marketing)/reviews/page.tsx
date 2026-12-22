@@ -5,7 +5,7 @@ import { breadcrumbList, JsonLd } from '@/core/seo';
 import { buildAlternates } from '@/i18n/alternates';
 import type { Locale } from '@/i18n/routing';
 import { getCachedServiceList } from '@/modules/services';
-import { ReviewsPage } from '@/modules/testimonials';
+import { ReviewsPage } from '@/modules/testimonials/pages';
 import { moduleEnabled } from '@/modules/site-settings';
 import { notFound } from 'next/navigation';
 

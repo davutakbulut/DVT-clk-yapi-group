@@ -17,6 +17,7 @@ src/
 │  ├─ __tests__/
 │  ├─ server.ts            PUBLIC API (yalnız sunucu)
 │  ├─ admin.ts             PUBLIC API (yalnız panel bileşenleri, K-117)
+│  ├─ pages.ts             PUBLIC API (tek rotaya özgü gövde ve formlar, K-118)
 │  └─ index.ts             ★ PUBLIC API — dışarıdan sadece bu import edilir (panel bileşeni içermez)
 │
 ├─ core/                   çapraz kesen altyapı
@@ -47,6 +48,7 @@ core →  modules                     ❌ yasak
 modules/a/… → modules/b/data/…      ❌ derin import yasak
 modules/a  → modules/b (index.ts)   ✅ public API
 app/admin  → modules/b (admin.ts)   ✅ panel bileşenleri (K-117)
+app/(rota) → modules/b (pages.ts)   ✅ o rotanın gövdesi/formu (K-118)
 ```
 
 **ESLint ile zorlanır** (`eslint-plugin-boundaries` + `no-restricted-imports`). Derleme zamanında hata verir.

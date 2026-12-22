@@ -3,7 +3,7 @@ import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { ModuleBoundary } from '@/core/errors';
 import { buildAlternates } from '@/i18n/alternates';
 import type { Locale } from '@/i18n/routing';
-import { UnsubscribeForm } from '@/modules/mail-campaigns';
+import { UnsubscribeForm } from '@/modules/mail-campaigns/pages';
 import { Container } from '@/ui/Container';
 import { SectionHeading } from '@/ui/SectionHeading';
 

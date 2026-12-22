@@ -1,6 +1,4 @@
 export { CertificatesList, ClientLogos, CorporateLinks, FaqList, JobList, TeamGrid } from './components/site/CorporateSections';
-export { JobDetail } from './components/site/JobDetail';
-export { ApplicationForm } from './components/site/ApplicationForm';
 export {
   getCachedCertificates,
   getCachedClients,

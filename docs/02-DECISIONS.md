@@ -578,6 +578,10 @@ Katalog, `assets/` altındaki gerçek iş fotoğraflarının gösterdiği dört 
 - **K-100 (dört basit konfigüratör, 2B şema, sepete ekle) → K-110:** altı tür tek 3B motorda; sepete ekleme bu sürümde yok.
 - **K-65 (hol geometrisi `buildStructure`) → K-110:** aynı ilke (saf TS geometri, sahne yalnız çizer) `engine/` altında altı tür için.
 
+### K-118 · Sayfaya özgü bileşenler modülün `pages.ts` girişinden dışa aktarılır
+**Bağlam:** K-117'den sonra ölçüm: her sayfada hâlâ konfigüratör motoru (~105 KB), ürün seçici (~63 KB) ve zod (~95 KB) vardı. Başlık (`@/modules/auth` → giriş formu), sepet bağlantısı (`@/modules/quote-basket` → sepet sayfası → teklif formu) ve ana sayfa bölümleri (`@/modules/products` → ürün ayrıntısı → ürün seçici) index'i içe aktarınca aynı index'teki sayfa gövdeleri ve formlar da her sayfanın paketine giriyordu.
+**Karar:** 13 modülde yalnız tek rotanın kullandığı ayrıntı/liste gövdeleri ve formlar `src/modules/*/pages.ts`'e taşındı (AuthForm, BasketPage, LeadForm, ProductViews, PostDetail, ProjectDetail, ServiceDetail, SolutionViews, ReviewsPage…); rotalar oradan içe aktarır. `index.ts` birden çok sayfada kullanılan hafif bileşenler, veri ve sabitler içindir. Tip dışa aktarımları `export type` ile index'te kalabilir (pakete modül çekmez).
+
 ### K-117 · Panel bileşenleri modülün `admin.ts` girişinden dışa aktarılır, `index.ts`'ten değil
 **Bağlam:** 2026-12-22 SEO/performans denetimi: ziyaretçi sayfaları sunucu bileşenleri olarak modüllerin `index.ts`'ini içe aktarıyor; `index.ts` panel formlarını (`components/admin/*`, `'use client'`) da yeniden dışa aktardığı için Next bunları istemci referansı sayıp her sayfanın paketine ekliyordu (ana sayfada 30+ panel formu ve sunucu eylemi referansı, zod). `sideEffects` ağaç sallaması istemci referanslarını ayıklamıyor.
 **Karar:** 29 modülde panel bileşenleri yeni `src/modules/*/admin.ts` girişine taşındı; `/admin` sayfaları ve panel bileşenleri oradan içe aktarır. ESLint `module-entry` deseni `admin.ts`'i kapsar. `index.ts`'e `components/admin` dışa aktarımı eklenmez.

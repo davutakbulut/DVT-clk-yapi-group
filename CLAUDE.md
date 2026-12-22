@@ -26,7 +26,7 @@ core → modules              ❌
 modules/a → modules/b/data  ❌ derin import yasak
 modules/a → modules/b       ✅ yalnız index.ts (public API)
 ```
-Panel bileşenleri (`components/admin`) `index.ts`'ten değil modülün `admin.ts`'inden dışa aktarılır (K-117): index'teyse ziyaretçi sayfalarının paketine sızar.
+Panel bileşenleri modülün `admin.ts`'inden (K-117), tek rotaya özgü gövde ve formlar `pages.ts`'inden (K-118) dışa aktarılır; `index.ts`'te dururlarsa her ziyaretçi sayfasının paketine sızarlar.
 Route dosyaları ince: 20–30 satır, iş mantığı modülde. Supabase istemcisi yalnız `core/db` ve `modules/*/data` içinde.
 
 ### 3. Hata izolasyonu

@@ -3,7 +3,8 @@
 import { useFormatter, useTranslations } from 'next-intl';
 import { useState } from 'react';
 import { Link } from '@/i18n/navigation';
-import { LeadForm, type QuoteFormOptions } from '@/modules/leads';
+import { type QuoteFormOptions } from '@/modules/leads';
+import { LeadForm } from '@/modules/leads/pages';
 import { Button } from '@/ui/Button';
 import { toSubmission, totalWeightKg } from '../../domain/basket';
 import { itemKey, useBasket } from './BasketProvider';

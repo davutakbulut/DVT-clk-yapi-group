@@ -1,4 +1,3 @@
-export { EngineConfigurator } from './components/site/EngineConfigurator';
 export { ConfiguratorBackLink } from './components/site/ConfiguratorBackLink';
 export { PrintButton } from './components/site/PrintButton';
 export { getCachedRules, DEFAULT_RULES, type ConfiguratorRules } from './data/rulesRepository';

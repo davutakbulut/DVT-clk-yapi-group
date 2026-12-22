@@ -1,6 +1,6 @@
 import { getTranslations } from 'next-intl/server';
 import type { CurrentUser } from '@/core/auth';
-import { AuthForm } from '@/modules/auth';
+import { AuthForm } from '@/modules/auth/pages';
 import { updateProfile } from '@/modules/auth/actions';
 import { getMyCustomer } from '../../data/accountRepository';
 import { saveMyCustomer } from '../../actions';

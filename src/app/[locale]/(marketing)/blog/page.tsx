@@ -4,7 +4,7 @@ import { ModuleBoundary } from '@/core/errors';
 import { breadcrumbList, JsonLd } from '@/core/seo';
 import { buildAlternates } from '@/i18n/alternates';
 import type { Locale } from '@/i18n/routing';
-import { PostsList } from '@/modules/blog';
+import { PostsList } from '@/modules/blog/pages';
 import { moduleEnabled } from '@/modules/site-settings';
 import { notFound } from 'next/navigation';
 

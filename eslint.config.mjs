@@ -46,7 +46,7 @@ const eslintConfig = [
         // admin.ts: panel bileşenleri — index'te durursa ziyaretçi sayfalarının istemci paketine sızar
         // actions.ts: 'use server' dosyası DOĞRUDAN içe aktarılır — barrel üzerinden yeniden dışa aktarım üretim paketinde
         // referansı düşürüyor ("Functions cannot be passed directly to Client Components"), K-51.
-        { type: 'module-entry', pattern: ['src/modules/*/index.ts', 'src/modules/*/server.ts', 'src/modules/*/actions.ts', 'src/modules/*/admin.ts'], mode: 'full', capture: ['module'] },
+        { type: 'module-entry', pattern: ['src/modules/*/index.ts', 'src/modules/*/server.ts', 'src/modules/*/actions.ts', 'src/modules/*/admin.ts', 'src/modules/*/pages.ts'], mode: 'full', capture: ['module'] },
         { type: 'module', pattern: 'src/modules/*/**', mode: 'full', capture: ['module'] },
         { type: 'core', pattern: 'src/core/**', mode: 'full' },
         { type: 'i18n', pattern: 'src/i18n/**', mode: 'full' },

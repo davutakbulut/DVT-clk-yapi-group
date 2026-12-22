@@ -9,7 +9,8 @@ import { buildAlternates } from '@/i18n/alternates';
 import { getPathname, type AppHref } from '@/i18n/navigation';
 import { RouteAlternates } from '@/i18n/RouteAlternates';
 import { routing, type Locale } from '@/i18n/routing';
-import { getCachedPostBySlug, getCachedPostList, getCachedPostSlugs, PostDetail, resolveOldPostSlug, type PostDetailData } from '@/modules/blog';
+import { getCachedPostBySlug, getCachedPostList, getCachedPostSlugs, resolveOldPostSlug, type PostDetailData } from '@/modules/blog';
+import { PostDetail } from '@/modules/blog/pages';
 import { getDefaultOgImage, moduleEnabled } from '@/modules/site-settings';
 import { isPublicSlug } from '@/lib/slugify';
 

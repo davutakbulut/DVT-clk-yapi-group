@@ -7,7 +7,8 @@ import { buildAlternates } from '@/i18n/alternates';
 import { getPathname, type AppHref } from '@/i18n/navigation';
 import { RouteAlternates } from '@/i18n/RouteAlternates';
 import { routing, type Locale } from '@/i18n/routing';
-import { getCachedJobPostingBySlug, getCachedJobSlugs, JobDetail, resolveOldJobSlug, type JobPostingData } from '@/modules/corporate';
+import { getCachedJobPostingBySlug, getCachedJobSlugs, resolveOldJobSlug, type JobPostingData } from '@/modules/corporate';
+import { JobDetail } from '@/modules/corporate/pages';
 import { moduleEnabled } from '@/modules/site-settings';
 import { isPublicSlug } from '@/lib/slugify';
 

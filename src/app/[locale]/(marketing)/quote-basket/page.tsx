@@ -4,7 +4,7 @@ import { ModuleBoundary } from '@/core/errors';
 import { buildAlternates } from '@/i18n/alternates';
 import type { Locale } from '@/i18n/routing';
 import { getCachedQuoteFormOptions } from '@/modules/leads/server';
-import { BasketPage } from '@/modules/quote-basket';
+import { BasketPage } from '@/modules/quote-basket/pages';
 import { Container } from '@/ui/Container';
 import { SectionHeading } from '@/ui/SectionHeading';
 import { moduleEnabled } from '@/modules/site-settings';

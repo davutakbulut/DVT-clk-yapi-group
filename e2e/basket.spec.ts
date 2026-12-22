@@ -47,6 +47,8 @@ test.describe('teklif sepeti', () => {
       await vp.getByRole('button', { name: 'Yalnız zorunlu' }).click({ timeout: 3000 }).catch(() => undefined);
       // K-88 seçici: ölçü (H×B) → seçili kesitin stok kodu çizim panelinde; miktar → sepet
       await vp.getByRole('combobox', { name: 'Ölçü', exact: true }).selectOption({ label: '50×50' });
+      // seçim değişirken eski ve yeni çizim kısa süre birlikte durur (çift DOM): tek kalmasını bekle
+      await expect(vp.getByTestId('pcfg-code')).toHaveCount(1);
       await expect(vp.getByTestId('pcfg-code')).toHaveText(code);
       await vp.getByLabel(/^Miktar/).fill('12');
       await vp.getByRole('button', { name: 'Teklif sepetine ekle' }).click();

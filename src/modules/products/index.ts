@@ -1,4 +1,3 @@
-export { ProductCard, ProductDetail, ProductsList } from './components/site/ProductViews';
 export { formatSpecs, formatVariants, parseSpecs, parseVariants, type SpecRow, type VariantRow } from './domain/productLines';
 export { getCachedProductBySlug, getCachedProductCategories, getCachedProductList, getCachedProductSlugs, resolveOldProductSlug, type ProductCardData, type ProductCategoryRef, type ProductDetailData, type ProductVariant } from './data/productsRepository';
 export { ProductCategoryIcon } from './components/site/ProductCategoryIcon';
