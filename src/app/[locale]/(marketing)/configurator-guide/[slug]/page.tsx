@@ -3,7 +3,7 @@ import { notFound, permanentRedirect } from 'next/navigation';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { readMediaEnv } from '@/core/storage/mediaEnv';
 import { ModuleBoundary } from '@/core/errors';
-import { absoluteUrl, breadcrumbList, JsonLd } from '@/core/seo';
+import { absoluteUrl, breadcrumbList, JsonLd, pageTitle } from '@/core/seo';
 import { publicStorageUrl } from '@/core/storage';
 import { buildAlternates } from '@/i18n/alternates';
 import { getPathname, type AppHref } from '@/i18n/navigation';
@@ -30,7 +30,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const env = readMediaEnv();
   const og = g.seo.ogImage ?? g.cover;
   return {
-    title: g.seo.title || g.title,
+    title: pageTitle(g.seo.title || g.title),
     description: g.seo.description || g.summary || undefined,
     robots: g.seo.noindex ? { index: false, follow: true } : undefined,
     alternates: { ...buildAlternates(locale as Locale, hrefs(g)), ...(g.seo.canonicalUrl ? { canonical: g.seo.canonicalUrl } : {}) },

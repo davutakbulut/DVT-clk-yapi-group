@@ -3,7 +3,7 @@ import { notFound, permanentRedirect } from 'next/navigation';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { readMediaEnv } from '@/core/storage/mediaEnv';
 import { ModuleBoundary } from '@/core/errors';
-import { absoluteUrl, breadcrumbList, JsonLd, organizationId } from '@/core/seo';
+import { absoluteUrl, breadcrumbList, JsonLd, organizationId, pageTitle } from '@/core/seo';
 import { publicStorageUrl } from '@/core/storage';
 import { buildAlternates } from '@/i18n/alternates';
 import { getPathname, type AppHref } from '@/i18n/navigation';
@@ -42,7 +42,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   // kapaksız yazı: openGraph burada ezildiği için düzenin varsayılan görseli kendiliğinden gelmez → açıkça eklenir
   const fallback = og ? null : await getDefaultOgImage();
   return {
-    title: post.seo.title || post.title,
+    title: pageTitle(post.seo.title || post.title),
     description: post.seo.description || post.excerpt || undefined,
     robots: post.seo.noindex ? { index: false, follow: true } : undefined,
     alternates: { ...buildAlternates(locale as Locale, hrefs(post)), ...(post.seo.canonicalUrl ? { canonical: post.seo.canonicalUrl } : {}) },
