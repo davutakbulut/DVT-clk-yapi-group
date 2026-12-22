@@ -52,7 +52,7 @@ export async function ServiceDetail({ service, locale, extra }: Props) {
         {cover ? (
           <div className="page-head-cover">
             {/* eslint-disable-next-line @next/next/no-img-element -- Storage WebP + srcset (K-49) */}
-            <img src={publicStorageUrl(url!, cover)} srcSet={mediaSrcSet(url!, cover)} sizes="100vw" alt={mediaAlt(cover, locale)} width={cover.width ?? undefined} height={cover.height ?? undefined} fetchPriority="high" decoding="async" />
+            <img src={publicStorageUrl(url!, cover)} srcSet={mediaSrcSet(url!, cover)} sizes="100vw" alt={mediaAlt(cover, locale) || service.title} width={cover.width ?? undefined} height={cover.height ?? undefined} fetchPriority="high" decoding="async" />
           </div>
         ) : null}
       </header>
@@ -105,7 +105,7 @@ export async function ServiceDetail({ service, locale, extra }: Props) {
               <li key={image.path}>
                 <figure>
                   {/* eslint-disable-next-line @next/next/no-img-element -- Storage WebP + srcset (K-49) */}
-                  <img src={publicStorageUrl(url, image)} srcSet={mediaSrcSet(url, image)} sizes="(min-width: 1024px) 33vw, 50vw" alt={mediaAlt(image, locale)} width={image.width ?? undefined} height={image.height ?? undefined} loading="lazy" decoding="async" />
+                  <img src={publicStorageUrl(url, image)} srcSet={mediaSrcSet(url, image)} sizes="(min-width: 1024px) 33vw, 50vw" alt={mediaAlt(image, locale) || service.title} width={image.width ?? undefined} height={image.height ?? undefined} loading="lazy" decoding="async" />
                   {image.caption ? <figcaption className="text-[length:var(--fs-sm)] text-[var(--color-text-muted)]">{image.caption}</figcaption> : null}
                 </figure>
               </li>

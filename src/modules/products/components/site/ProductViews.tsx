@@ -218,7 +218,7 @@ export async function ProductDetail({ product, locale, related, families = [], e
           {cover ? (
             <figure className="about-figure">
               {/* eslint-disable-next-line @next/next/no-img-element -- Storage WebP + srcset (K-49) */}
-              <img src={publicStorageUrl(url!, cover)} srcSet={mediaSrcSet(url!, cover)} sizes="(min-width: 1024px) 50vw, 100vw" alt={mediaAlt(cover, locale)} width={cover.width ?? undefined} height={cover.height ?? undefined} fetchPriority="high" decoding="async" />
+              <img src={publicStorageUrl(url!, cover)} srcSet={mediaSrcSet(url!, cover)} sizes="(min-width: 1024px) 50vw, 100vw" alt={mediaAlt(cover, locale) || product.name} width={cover.width ?? undefined} height={cover.height ?? undefined} fetchPriority="high" decoding="async" />
             </figure>
           ) : null}
           {product.images.length > 0 && url ? (
@@ -226,7 +226,7 @@ export async function ProductDetail({ product, locale, related, families = [], e
               {product.images.map((image) => (
                 <li key={image.path}>
                   {/* eslint-disable-next-line @next/next/no-img-element -- Storage WebP + srcset (K-49) */}
-                  <img src={publicStorageUrl(url, image)} srcSet={mediaSrcSet(url, image)} sizes="(min-width: 1024px) 16vw, 33vw" alt={mediaAlt(image, locale)} width={image.width ?? undefined} height={image.height ?? undefined} loading="lazy" decoding="async" />
+                  <img src={publicStorageUrl(url, image)} srcSet={mediaSrcSet(url, image)} sizes="(min-width: 1024px) 16vw, 33vw" alt={mediaAlt(image, locale) || product.name} width={image.width ?? undefined} height={image.height ?? undefined} loading="lazy" decoding="async" />
                 </li>
               ))}
             </ul>

@@ -62,7 +62,7 @@ export async function PostDetail({ post, locale, related, prev, next }: Props) {
         {cover ? (
           <div className="page-head-cover">
             {/* eslint-disable-next-line @next/next/no-img-element -- Storage WebP + srcset (K-49) */}
-            <img src={publicStorageUrl(url!, cover)} srcSet={mediaSrcSet(url!, cover)} sizes="100vw" alt={mediaAlt(cover, locale)} width={cover.width ?? undefined} height={cover.height ?? undefined} fetchPriority="high" decoding="async" />
+            <img src={publicStorageUrl(url!, cover)} srcSet={mediaSrcSet(url!, cover)} sizes="100vw" alt={mediaAlt(cover, locale) || post.title} width={cover.width ?? undefined} height={cover.height ?? undefined} fetchPriority="high" decoding="async" />
           </div>
         ) : null}
       </header>
