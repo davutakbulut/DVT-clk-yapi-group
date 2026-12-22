@@ -314,7 +314,8 @@ export function parseNumberList(text: string): number[] {
 export function parseGrouped(text: string): { readonly flat: string[]; readonly byGroup: Record<string, string[]> } {
   const flat: string[] = [];
   const byGroup: Record<string, string[]> = {};
-  for (const line of text.split('\n')) {
+  // \r\n: tarayıcı textarea'yı CRLF ile gönderir; '.' \r'yi eşlemediği için son satır dışındaki gruplar sessizce düşüyordu
+  for (const line of text.split(/\r?\n/)) {
     const m = /^\s*([A-Za-z0-9_-]{1,12})\s*:\s*(.+)$/.exec(line);
     if (m) byGroup[m[1]!] = parseList(m[2]!);
     else flat.push(...parseList(line));

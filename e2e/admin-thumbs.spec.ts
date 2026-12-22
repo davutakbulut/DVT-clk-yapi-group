@@ -22,7 +22,7 @@ test.describe('liste küçük resimleri', () => {
     await login(page, '/admin/products');
     const thumb = page.locator('button.admin-thumb').first();
     await expect(thumb).toBeVisible();
-    await expect(thumb.locator('img')).toHaveAttribute('src', /storage\/v1\/object\/public\/media\//);
+    await expect(thumb.locator('img')).toHaveAttribute('src', /\/media\/[a-z0-9-]+\/[^/]+\.webp$/); // K-116: medya hosting'de (/media/<klasör>/<dosya>)
     await thumb.click();
     const dialog = page.locator('dialog.admin-lightbox[open]');
     await expect(dialog).toBeVisible();

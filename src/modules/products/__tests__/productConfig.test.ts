@@ -119,5 +119,10 @@ describe('ürün seçici alanı', () => {
     expect(areaCalc({ areaM2: 10, faceM2: 0.39 * 0.185, perPallet: null, kgPerM2: null }).pallets).toBeNull();
     expect(areaCalc({ areaM2: 0, faceM2: 0.1, perPallet: 10, kgPerM2: 5 }).pieces).toBe(0);
   });
+  it('gruplu alanlar CRLF satır sonuyla da her grubu korur (tarayıcı textarea\'yı \\r\\n ile gönderir)', () => {
+    const text = 'TUG_AS: 400×200\r\nTUG_YD: 190×190\r\nTUG_YG: 290×135';
+    expect(parseFormats(text)).toEqual({ TUG_AS: [{ w: 400, l: 200 }], TUG_YD: [{ w: 190, l: 190 }], TUG_YG: [{ w: 290, l: 135 }] });
+    expect(parseGrouped('DKP: DC01, DC03\r\nHRP: S235JR').byGroup).toEqual({ DKP: ['DC01', 'DC03'], HRP: ['S235JR'] });
+  });
 });
 
