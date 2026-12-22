@@ -61,7 +61,7 @@ export default async function BlogPostPage({ params }: Props) {
     if (fresh) permanentRedirect(getPathname({ href: { pathname: '/blog/[slug]', params: { slug: fresh } }, locale: locale as Locale }));
     notFound();
   }
-  const [t, list, env] = await Promise.all([getTranslations('Blog'), getCachedPostList(locale), readMediaEnv()]);
+  const [t, list, env, fallbackImage] = await Promise.all([getTranslations('Blog'), getCachedPostList(locale), readMediaEnv(), post.cover ? null : getDefaultOgImage()]);
   const all = list.ok ? list.data : [];
   const index = all.findIndex((p) => p.id === post.id);
   // Liste yeniden-eskiye: "sonraki" daha eski yazı, "önceki" daha yeni.
@@ -81,7 +81,8 @@ export default async function BlogPostPage({ params }: Props) {
       dateModified: post.updatedAt || post.publishedAt || undefined,
       author: post.author ? { '@type': 'Person', name: post.author.name, jobTitle: post.author.position ?? undefined } : { '@id': organizationId() },
       publisher: { '@id': organizationId() },
-      image: post.cover && env.ok ? publicStorageUrl(env.data.url, post.cover) : undefined,
+      // Google Article: görsel zorunlu alan — kapaksız yazıda sitenin varsayılan paylaşım görseli
+      image: env.ok ? (post.cover ? publicStorageUrl(env.data.url, post.cover) : fallbackImage ? publicStorageUrl(env.data.url, { bucket: 'media', path: fallbackImage.path }) : undefined) : undefined,
       keywords: post.tags.map((tag) => tag.name).join(', ') || undefined,
       articleSection: post.category?.name,
     },
