@@ -12,6 +12,7 @@ Format [Keep a Changelog](https://keepachangelog.com/tr/1.1.0/), sürümleme [Se
 - Panelden eklenen yönlendirmeler canlıda çalışmıyordu (`/tr/fiyatlar` → teklif sayfası 404): middleware listeyi isteğin iç adresinden çekiyordu, cPanel/Passenger'da bu adres kendine ulaşamıyor. Liste alınamazsa sitenin genel adresi denenir (3 sn zaman aşımı); yönlendirme başlığı göreli yazılır
 - Ürünler, ürün kategorileri ve Hizmetler'deki konfigüratör bandı "yaklaşık maliyeti anında görün" diyordu (konfigüratör fiyat göstermiyor): metin migration 0009 ile düzeltildi; bant artık panelde düzenlenir (Ayarlar → Sayfa metinleri → Konfigüratör bandı; başlık boşsa gizlenir)
 - Proje ve hizmet ayrıntısındaki yan kutu dar görünüyordu: Hizmetler sayfasının 4 sütunlu süreç listesi aynı `.steps` sınıfını taşıyordu, kutuyu da 4 sütuna bölüyordu; kural `ol.steps`'e daraltıldı
+- Üst menü: 1280 px ve üstünde "Hakkımızda" kesiliyor, "İletişim" hiç görünmüyordu → başlık 1320 px'e (≥ 1536'da 1400) kadar genişler, telefon ≥ 1360 px
 - Ana sayfa videosunun üstündeki koyu perde açıldı; video üstündeki küçük yazılar beyaz (okunurluk en parlak karede ölçüldü)
 - Ana sayfa videosu yeniden kaydırmayla ilerliyor (K-119, migration 0011: kaydırmaya uygun `-g 1` dosyaları)
 - Açılış perdesi ana sayfada her zaman 7 sn sürüyordu: videodan hiç gelmeyen bir "hazır" haberini bekliyordu → video beklenmez, 0,7–2,5 sn (K-74 güncellemesi)

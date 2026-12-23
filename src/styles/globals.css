@@ -271,7 +271,6 @@
     .site-nav-link { white-space: nowrap; }
   }
   @media (min-width: 1024px) and (max-width: 1279px) {
-    .site-nav-link { padding: 0 var(--space-2); }
     .site-header-grid { column-gap: var(--space-4); }
   }
   @media (min-width: 1280px) {
@@ -294,10 +293,6 @@
       display: none;
     }
   }
-  @media (min-width: 1280px) and (max-width: 1535px) {
-    .site-nav-link { padding: 0 var(--space-2); }
-    .site-header-grid { column-gap: var(--space-4); }
-  }
 
   .site-nav-link {
     display: inline-flex;
@@ -312,6 +307,17 @@
   .site-nav-link:hover,
   .site-nav-link[aria-current='page'] {
     color: var(--color-accent-on-dark);
+  }
+  @media (min-width: 1024px) {
+    .site-nav-link { padding: 0 var(--space-2); }
+  }
+  @media (min-width: 1280px) {
+    /* Tek satırda logo + menü + telefon içerik genişliğine (1180) sığmıyor, son öğeler kesiliyordu → başlık içerikten geniş */
+    .site-header .site-header-grid { max-width: 1320px; column-gap: var(--space-4); }
+  }
+  @media (min-width: 1536px) {
+    /* burada hesap düğmesi yazılı (giriş yapanın adı, 12 karaktere kadar) → biraz daha yer */
+    .site-header .site-header-grid { max-width: 1400px; }
   }
 
   /* ── Mobil çekmece: yerel <dialog> → odak tuzağı ve Esc tarayıcıdan gelir */
@@ -2819,7 +2825,7 @@
   /* Header telefon (K-111): yalnız ≥ 1280 px ana satırda */
   .site-header-phone { display: none; font-size: var(--fs-sm); font-weight: 500; color: var(--color-text-inverse-muted); text-decoration: none; white-space: nowrap; }
   .site-header-phone:hover { color: var(--color-text-inverse); }
-  @media (min-width: 1280px) { .site-header-phone { display: inline-flex; align-items: center; min-height: 44px; } }
+  @media (min-width: 1360px) { .site-header-phone { display: inline-flex; align-items: center; min-height: 44px; } }
 }
 
 /* ── İletişim · Konum haritası (K-112): tıklanınca yüklenen çerçeve; kapak teknik çizim zemini (K-106 .tech-art) ── */
