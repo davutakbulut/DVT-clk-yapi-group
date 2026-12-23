@@ -14,7 +14,7 @@ test.describe('hizmetler & projeler sayfaları', () => {
     await expect(page.locator('#steel .inc li').first()).toBeVisible();
     await expect(page.locator('.why-grid li')).toHaveCount(4);
     await expect(page.locator('.steps li')).toHaveCount(4);
-    await expect(page.locator('.tools a')).toHaveCount(3);
+    await expect(page.locator('.tools a').first()).toBeVisible(); // kart sayısı panelden (fiyat rehberi kapalıyken 2)
     await expect(page.locator('.faq-list details')).toHaveCount(3);
     await expect(page.locator('.cta-band')).toContainText('konuşalım');
     const see = page.locator('#steel .svc-links a.sec').first();

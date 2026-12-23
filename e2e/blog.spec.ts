@@ -19,7 +19,7 @@ async function login(page: Page, next: string) {
 test.describe('blog', () => {
   test('/tr/blog: h1, kategori çipleri (DB varsa), axe temiz; bilinmeyen yazı 404', async ({ page }) => {
     await page.goto('/tr/blog');
-    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Blog');
+    await expect(page.getByRole('heading', { level: 1 })).not.toBeEmpty(); // başlık panelden (Ayarlar → Sayfa metinleri)
     const results = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa']).analyze();
     expect(results.violations.map((v) => `${v.id}: ${v.help}`)).toEqual([]);
     const missing = await page.goto('/tr/blog/yok-boyle-yazi');

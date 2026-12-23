@@ -15,16 +15,9 @@ interface Props {
   readonly params: Promise<{ locale: string; slug: string }>;
 }
 
-export const dynamicParams = false; // K-104: bilinmeyen kategori/etiket slug'ı diske 404 sayfası yazdırmasın; yeni kategori yayında → yeniden dağıtım
-export async function generateStaticParams() {
-  const all = await Promise.all(
-    routing.locales.map(async (locale) => {
-      const cats = await getCachedProductCategories(locale);
-      return cats.ok ? cats.data.map((c) => ({ locale, slug: c.slug })) : [];
-    }),
-  );
-  return all.flat();
-}
+// İstek anında üretilir: panelde kaydedilen/yeniden adlandırılan kategori yeniden dağıtım beklemeden açılır. Veri dile göre
+// önbellekte (slug önbellek anahtarı değil), bilinmeyen slug diske 404 dosyası yazmaz (K-104).
+export const dynamic = 'force-dynamic';
 
 async function find(locale: string, slug: string) {
   const cats = await getCachedProductCategories(locale);

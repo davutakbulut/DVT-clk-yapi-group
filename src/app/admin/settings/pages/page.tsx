@@ -13,7 +13,7 @@ export default async function PagesSettingsPage() {
   return (
     <div className="grid max-w-4xl gap-6">
       <AdminPageHeader title={t('pagesSettings.title')} lead={t('pagesSettings.lead')} />
-      <PagesSettingsForm services={data.data.settings.servicesPage} projects={data.data.settings.projectsPage} />
+      <PagesSettingsForm services={data.data.settings.servicesPage} projects={data.data.settings.projectsPage} banner={data.data.settings.configuratorBanner} />
     </div>
   );
 }

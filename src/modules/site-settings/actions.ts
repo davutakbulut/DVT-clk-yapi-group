@@ -216,13 +216,15 @@ export async function savePagesCopy(_prev: ActionState, formData: FormData): Pro
     empty: { title: loc('pEmptyTitle'), text: loc('pEmptyText') },
     cta: { title: loc('pCtaTitle'), lede: loc('pCtaLede') },
   };
+  // Ürünler, ürün kategorileri ve Hizmetler'deki konfigüratör bandı (K-107); başlık boşsa bant gizlenir
+  const banner = { title: loc('cTitle'), lead: loc('cLead'), button: loc('cButton') };
   const client = await createServerClient();
   if (!client.ok) return failed('notConfigured');
-  for (const [key, value] of [['services.page', services], ['projects.page', projects]] as const) {
+  for (const [key, value] of [['services.page', services], ['projects.page', projects], ['configurator.banner', banner]] as const) {
     const { error } = await client.data.from('site_settings').upsert({ key, value: value as never, is_public: true, updated_by: gate.data.id }, { onConflict: 'key' });
     if (error) { logger.error('Sayfa metni kaydedilemedi', { module: MODULE, key, code: error.code }); return failed('unexpected'); }
   }
-  revalidateTag(CACHE_TAGS.siteSettings); revalidateTag(CACHE_TAGS.services); revalidateTag(CACHE_TAGS.projects);
+  revalidateTag(CACHE_TAGS.siteSettings); revalidateTag(CACHE_TAGS.services); revalidateTag(CACHE_TAGS.projects); revalidateTag(CACHE_TAGS.products);
   revalidatePath('/', 'layout');
   return DONE;
 }

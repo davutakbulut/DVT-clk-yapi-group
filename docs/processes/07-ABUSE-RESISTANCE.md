@@ -61,7 +61,7 @@ Uygulama süreçlerinden bağımsız sabit pencere sayacı; aşımda `P0429 rate
 - **Oturum çerezi** yalnız kendi proje ref'iyle sayılır (`sb-<ref>-auth-token`); rastgele çerez artık her istekte Auth'a gitmez.
 - **Arama**: sorgu başına `unstable_cache` yok (her sorgu diske dosya yazıyordu) → 300 girişlik süreç içi LRU, 5 dk; `/arama` sayfası da IP 60/dk.
 - **`cached()` hata sonucunu saklamaz**: geçici DB sorunu 1 saat boyunca 404/boş menü olarak donmaz.
-- **Slug sayfaları**: `isPublicSlug()` (CHECK deseni + ≤120) DB'ye gitmeden 404; kategori/etiket rotaları `dynamicParams=false` (bilinmeyen slug diske 404 yazdırmaz). Detay sayfalarında geçerli desenli rastgele slug hâlâ 2 DB çağrısı + disk 404 girişi bırakır → §4 açık madde.
+- **Slug sayfaları**: `isPublicSlug()` (CHECK deseni + ≤120) DB'ye gitmeden 404; kategori/etiket rotaları `dynamic='force-dynamic'` (istek anında üretilir: bilinmeyen slug diske 404 yazdırmaz, panelde yeniden adlandırılan kategori yeniden dağıtım beklemeden açılır; veri dile göre önbellekte, slug anahtar değil). 2026-12-23'e kadar `dynamicParams=false` idi: kategoriler panelde kaydedilince 21 İngilizce kategori adresi 404 verdi. Detay sayfalarında geçerli desenli rastgele slug hâlâ 2 DB çağrısı + disk 404 girişi bırakır → §4 açık madde.
 - **İzleyici**: boş paket gönderilmez, 10 sn → 30 sn, son gönderim tek.
 - **Görsel eniyileyici kapalı** (`images.unoptimized`): `/_next/image?url=` üzerinden rastgele rota render ettirilemez.
 - **Cron uçları**: sabit zamanlı sır karşılaştırması (`secretMatches`); `/api/redirects/hit` yalnız middleware'in gönderdiği kapı başlığıyla.

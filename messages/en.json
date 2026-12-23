@@ -1637,7 +1637,11 @@
       "ctaLede": "CTA lede",
       "stats": "Counters (\"Value | Label\", hidden when empty)",
       "emptyTitle": "Empty category title ({category} placeholder)",
-      "emptyText": "Empty category text"
+      "emptyText": "Empty category text",
+      "banner": "Configurator band (bottom of Products, product categories and Services)",
+      "bannerTitle": "Band title (leave empty to hide the band)",
+      "bannerLead": "Band text",
+      "bannerButton": "Button label"
     },
     "configuratorPages": {
       "title": "Configurator Guides",

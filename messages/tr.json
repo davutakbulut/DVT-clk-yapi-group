@@ -1637,7 +1637,11 @@
       "ctaLede": "CTA açıklaması",
       "stats": "Sayaçlar (\"Değer | Etiket\", boş bırakılırsa gizlenir)",
       "emptyTitle": "Boş kategori başlığı ({category} yer tutucusu)",
-      "emptyText": "Boş kategori metni"
+      "emptyText": "Boş kategori metni",
+      "banner": "Konfigüratör bandı (Ürünler, ürün kategorileri ve Hizmetler sayfalarının altı)",
+      "bannerTitle": "Bant başlığı (boş bırakılırsa bant gizlenir)",
+      "bannerLead": "Bant metni",
+      "bannerButton": "Düğme yazısı"
     },
     "configuratorPages": {
       "title": "Konfigüratör Rehberleri",

@@ -8,8 +8,11 @@ import { ActionMessage, FormSection, LocalizedField } from '@/modules/admin-shel
 import { savePagesCopy } from '../../actions';
 import { itemsToLines, type ProjectsPageCopy, type ServicesPageCopy } from '../../domain/pageCopy';
 
+type Localized = Readonly<Partial<Record<string, string>>>;
+type ConfiguratorBanner = { readonly title: Localized; readonly lead: Localized; readonly button: Localized };
+
 /** Hizmetler & Projeler sayfa metinleri (K-106): liste alanları "Başlık | Metin" satırları (süreç adımlarıyla aynı sözleşme). */
-export function PagesSettingsForm({ services, projects }: { readonly services: ServicesPageCopy; readonly projects: ProjectsPageCopy }) {
+export function PagesSettingsForm({ services, projects, banner }: { readonly services: ServicesPageCopy; readonly projects: ProjectsPageCopy; readonly banner: ConfiguratorBanner }) {
   const t = useTranslations('Admin');
   const [state, action, pending] = useActionState(savePagesCopy, IDLE);
   const lines = (items: readonly { title: Record<string, string>; text: Record<string, string> }[]) => ({ tr: itemsToLines(items, 'tr'), en: itemsToLines(items, 'en') });
@@ -47,6 +50,11 @@ export function PagesSettingsForm({ services, projects }: { readonly services: S
         <LocalizedField name="pEmptyText" label={t('pagesSettings.emptyText')} value={projects.empty.text} state={state} multiline rows={2} />
         <LocalizedField name="pCtaTitle" label={t('pagesSettings.ctaTitle')} value={projects.cta.title} state={state} multiline rows={2} />
         <LocalizedField name="pCtaLede" label={t('pagesSettings.ctaLede')} value={projects.cta.lede} state={state} multiline rows={2} />
+      </FormSection>
+      <FormSection title={t('pagesSettings.banner')}>
+        <LocalizedField name="cTitle" label={t('pagesSettings.bannerTitle')} value={banner.title} state={state} />
+        <LocalizedField name="cLead" label={t('pagesSettings.bannerLead')} value={banner.lead} state={state} multiline rows={2} />
+        <LocalizedField name="cButton" label={t('pagesSettings.bannerButton')} value={banner.button} state={state} />
       </FormSection>
       <div><Button type="submit" size="sm" disabled={pending}>{t('common.save')}</Button></div>
     </form>
