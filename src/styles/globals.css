@@ -986,11 +986,11 @@
   .hero-scrub {
     /* Telefonda başparmakla 3 ekran kaydırmak uzun → 220dvh; tablet ve üstü 300dvh. pin YOK: CSS sticky (adres çubuğu
        yüksekliği değişse de ilerleme her karede sarmalayıcının konumundan yeniden hesaplanır). */
-    height: 220dvh;
+    min-height: 220dvh;
   }
   @media (min-width: 768px) {
     .hero-scrub {
-      height: 300dvh;
+      min-height: 300dvh;
     }
   }
   .hero-stage {
@@ -2186,7 +2186,7 @@
     .card-media:has(> .card-media-icon) { aspect-ratio: 16 / 7; } /* görselsiz kart: boş ızgara yer kaplamasın */
     .hero-copy { gap: var(--space-4); padding-bottom: var(--space-10); }
     .hero-lead { font-size: var(--fs-sm); }
-    .hero-scrub { height: 180dvh; }
+    .hero-scrub { min-height: 180dvh; }
     .crumbs { font-size: 11px; letter-spacing: 0.08em; }
     .product-crumb { padding-top: var(--space-3); }
     /* Ölçü tablosu: kalınlık çipleri tek satır kaydırma; arama ikonla açılır (alan kazancı) */
@@ -2695,11 +2695,10 @@
    renk/köşe/yazı tipi site tokenları (04-DESIGN-RULES §0.3, §8f). ── */
 @layer components {
   .home-hero { background: var(--navy-dark) linear-gradient(rgb(149 187 224 / 0.1) 1px, transparent 1px), linear-gradient(90deg, rgb(149 187 224 / 0.1) 1px, transparent 1px); background-size: 40px 40px; }
-  .home-hero-media { position: absolute; inset: 0; z-index: 0; overflow: hidden; }
-  .home-hero-media::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgb(24 36 51 / 0.78), rgb(24 36 51 / 0.92)); }
-  .home-hero-video, .home-hero-poster { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-  .home-hero-poster { display: none; }
-  @media (prefers-reduced-motion: reduce) { .home-hero-video { display: none; } .home-hero-poster { display: block; } }
+  /* Kaydırmalı video: sahne ve metin aynı hücrede, ikisi de sticky. Metin ekrandan uzunsa top negatif olur (--hero-copy-h, HeroVideo ölçer). */
+  .home-hero .hero-stage::after { background: linear-gradient(180deg, rgb(24 36 51 / 0.78), rgb(24 36 51 / 0.92)); }
+  .home-hero > .hero-scrub + .home-hero-grid { grid-area: 1 / 1; align-self: start; align-content: center; min-height: 100dvh; position: sticky; top: min(0px, calc(100dvh - var(--hero-copy-h, 0px))); }
+  @media (prefers-reduced-motion: reduce) { .home-hero > .hero-scrub { position: absolute; inset: 0; min-height: 0; } }
   .home-hero-grid { position: relative; z-index: 1; display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: var(--space-12); align-items: center; padding-top: calc(var(--header-h) + var(--space-12)); padding-bottom: var(--space-24); }
   .home-hero-copy { display: grid; gap: var(--space-5); min-width: 0; }
   .home-hero-title { margin: 0; color: var(--color-text-inverse); font-size: clamp(2rem, 0.9rem + 3.3vw, 3.75rem); line-height: 0.98; letter-spacing: -0.02em; text-wrap: wrap; overflow-wrap: break-word; } /* satırlar veriden (\n); ölçü, en uzun satır ("malzemesinin de") sütuna sığacak şekilde */

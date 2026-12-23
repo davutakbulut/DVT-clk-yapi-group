@@ -22,11 +22,31 @@ test.describe('site yükleyicisi', () => {
     expect(await page.evaluate(() => getComputedStyle(document.documentElement).overflow)).not.toBe('hidden');
   });
 
-  test('hero videosu scrub modunda tamamen indirilip blob olarak bağlanır', async ({ page }) => {
-    test.skip(test.info().project.name !== 'desktop', 'yalnız desktop');
+  // K-119: video kendiliğinden oynamaz, sayfa kaydırıldıkça ilerler
+  test('hero videosu kaydırmayla ilerler, kaydırma durunca durur, yukarı çıkınca geri sarar', async ({ page }) => {
     await page.goto('/tr');
+    test.skip((await page.locator('.hero-scrub').count()) === 0, 'Veritabanı yok (CI)');
     const video = page.locator('.hero video');
-    test.skip((await page.locator('.hero-scrub, .hero-static').count()) === 0, 'Veritabanı yok (CI)');
-    await expect(video).toHaveAttribute('src', /^blob:/, { timeout: 20000 });
+    await expect(video).toHaveJSProperty('readyState', 4, { timeout: 25000 });
+    const time = () => video.evaluate((v: HTMLVideoElement) => v.currentTime);
+    expect(await video.evaluate((v: HTMLVideoElement) => v.paused)).toBe(true);
+    expect(await time()).toBeLessThan(0.2);
+    await page.evaluate(() => {
+      const wrap = document.querySelector('.hero-scrub') as HTMLElement;
+      window.scrollTo({ top: (wrap.offsetHeight - window.innerHeight) / 2, behavior: 'instant' });
+    });
+    await expect.poll(time, { timeout: 10000 }).toBeGreaterThan(2.5);
+    expect(await time()).toBeLessThan(4.5);
+    expect(await video.evaluate((v: HTMLVideoElement) => v.paused)).toBe(true);
+    await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
+    await expect.poll(time, { timeout: 10000 }).toBeLessThan(0.3);
+  });
+
+  test('hareket azaltma açıkken video yüklenmez, kapak görseli kalır', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.goto('/tr');
+    test.skip((await page.locator('.hero-scrub').count()) === 0, 'Veritabanı yok (CI)');
+    await expect(page.locator('.hero img.hero-media')).toBeVisible();
+    await expect(page.locator('.hero video')).toHaveCount(0);
   });
 });

@@ -10,6 +10,7 @@ import { Button } from '@/ui/Button';
 import { Container } from '@/ui/Container';
 import { getCachedHero, type MediaRef } from '../../data/homeRepository';
 import { HeroOverlay } from './HeroOverlay';
+import { HeroVideo } from './HeroVideo';
 
 interface Props {
   readonly locale: string;
@@ -20,8 +21,8 @@ const PATH_ANCHORS = ['#malzeme', '#uygulama'] as const;
 
 /**
  * Hero (K-111): iki sütun — solda üst etiket, çok satırlı başlık, giriş, üç düğme ve konfigüratör notu; sağda iki "yol" kartı
- * (malzeme / uygulama; sayfa içi çapalar). Zemin ızgaralı koyu band; hero_media videosu varsa sessiz döngüde arka planda
- * (reduced-motion'da yalnız poster). Metinler: başlık/giriş/birincil CTA hero_media, kalanı site_settings home.page.
+ * (malzeme / uygulama; sayfa içi çapalar). Zemin ızgaralı koyu band; hero_media videosu varsa arka planda durur ve
+ * sayfa kaydırıldıkça ilerler (HeroVideo; reduced-motion'da yalnız poster). Metinler: başlık/giriş/birincil CTA hero_media, kalanı site_settings home.page.
  * Veri gelmezse metin hero'ya düşer (Katman 2); CTA yalnız route'u olan yola bağlanır (K-50).
  */
 export async function HeroSection({ locale, siteName }: Props) {
@@ -37,8 +38,6 @@ export async function HeroSection({ locale, siteName }: Props) {
   const ctaPath = hero?.ctaPath && hero.ctaPath in routing.pathnames ? hero.ctaPath : null;
   const desktopVideo = url(hero?.desktopVideo);
   const mobileVideo = url(hero?.mobileVideo);
-  const video = desktopVideo ?? mobileVideo;
-  const poster = url(hero?.desktopPoster) ?? url(hero?.mobilePoster);
   const paths = copy.paths.map((p, i) => ({ href: PATH_ANCHORS[i] ?? PATH_ANCHORS[1], tag: L(p.tag), title: L(p.title), text: L(p.text) })).filter((p) => p.title).slice(0, 2);
   const eyebrow = L(copy.eyebrow);
   const note = L(copy.note);
@@ -46,17 +45,8 @@ export async function HeroSection({ locale, siteName }: Props) {
   return (
     <section className="hero home-hero" aria-labelledby="hero-title" data-on-dark="">
       <HeroOverlay />
-      {video ? (
-        <div className="home-hero-media" aria-hidden="true">
-          {/* Dekoratif arka plan: ses yok, metin yok; reduced-motion'da CSS gizler, poster kalır */}
-          <video className="home-hero-video" poster={poster ?? undefined} autoPlay muted loop playsInline preload="metadata" tabIndex={-1}>
-            {/* telefonda dikey mobil video (panelde ayrı yüklenir); media'yı tanımayan eski tarayıcı ilk kaynağı, yani masaüstünü alır */}
-            {desktopVideo && mobileVideo ? <source src={desktopVideo} media="(min-width: 768px)" /> : null}
-            <source src={mobileVideo ?? video} />
-          </video>
-          {/* eslint-disable-next-line @next/next/no-img-element -- Storage poster, reduced-motion yedeği */}
-          {poster ? <img className="home-hero-poster" src={poster} alt="" /> : null}
-        </div>
+      {desktopVideo || mobileVideo ? (
+        <HeroVideo desktopSrc={desktopVideo} mobileSrc={mobileVideo} desktopPoster={url(hero?.desktopPoster)} mobilePoster={url(hero?.mobilePoster)} />
       ) : null}
       <Container className="home-hero-grid">
         <div className="home-hero-copy hero-reveal">

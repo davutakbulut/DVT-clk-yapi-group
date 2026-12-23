@@ -143,7 +143,7 @@ Kısa açıklama (isteğe bağlı)   ← lead, --color-text-muted         [ Tüm
 
 ## 8f · Ana sayfa (K-111)
 
-- **Hero:** ızgaralı lacivert zemin (`--navy-dark`, 40 px ızgara), solda `hero-kicker` + ≤ 3 satır başlık (`clamp(2.125rem, 0.9rem + 4vw, 4.25rem)`, satır sonu veriden; `overflow-wrap: break-word` — `anywhere` kelimeyi ortadan bölüyordu) + giriş + bir birincil (`Button`) ve iki açık çelik çerçeveli ikincil düğme (`.btn-outline-light`) + not satırı; sağda iki **yol kartı** (56 px ikon kutusu `--navy-2`, mono etiket, başlık, metin, sağ üstte ok). Video varsa arka planda koyu degrade altında; metin üstünde video yok.
+- **Hero:** ızgaralı lacivert zemin (`--navy-dark`, 40 px ızgara), solda `hero-kicker` + ≤ 3 satır başlık (`clamp(2.125rem, 0.9rem + 4vw, 4.25rem)`, satır sonu veriden; `overflow-wrap: break-word` — `anywhere` kelimeyi ortadan bölüyordu) + giriş + bir birincil (`Button`) ve iki açık çelik çerçeveli ikincil düğme (`.btn-outline-light`) + not satırı; sağda iki **yol kartı** (56 px ikon kutusu `--navy-2`, mono etiket, başlık, metin, sağ üstte ok). Video varsa arka planda koyu degrade altında, sayfa kaydırıldıkça ilerler (K-119); metin üstünde video yok.
 - **Ürün şeridi:** `--color-surface-darker` band, çipler 36 px, yatay kaydırma (`position: relative`, kaydırma çubuğu gizli).
 - **Kategori kartı:** 44 px ikon kutusu (`--navy-dark` + açık çelik ikon, lucide 1.5), h3, açıklama, altta çizgiyle ayrılmış ürün adları (kalın, ≤ 8 + "+N"). Teklif kartı kesik çizgili çerçeve.
 - **Öne çıkan hizmet:** geniş iki sütunlu lacivert kart (K-106 `.wide-svc` dili), öne çıkanlar kare madde imi; grup kartları `.home-svc` — bağlantı satırları 44 px, sağda ok.

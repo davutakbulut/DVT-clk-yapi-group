@@ -1,19 +1,12 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import { HERO_PROGRESS_EVENT } from '@/ui/siteLoaderShared';
-
-interface Source {
-  readonly src: string;
-  readonly poster: string | null;
-  readonly posterWidth: number | null;
-  readonly posterHeight: number | null;
-}
 
 interface Props {
-  readonly desktop: Source | null;
-  readonly mobile: Source | null;
-  readonly posterAlt: string;
+  readonly desktopSrc: string | null;
+  readonly mobileSrc: string | null;
+  readonly desktopPoster: string | null;
+  readonly mobilePoster: string | null;
 }
 
 type Mode = 'poster' | 'scrub' | 'loop';
@@ -23,10 +16,10 @@ type Mode = 'poster' | 'scrub' | 'loop';
  * ile kodlanır → her kare keyframe, seek takılmaz). Her kırılımda scrub: tablet ve masaüstü yatay kaynak, telefon dikey
  * kırpılmış yüksek çözünürlüklü kaynak; `reduced-motion`/`saveData`: yalnız poster (video hiç yüklenmez).
  * Poster her zaman ilk boyanır (LCP), video hazır olunca üstüne oturur. GSAP/ScrollTrigger pin YOK: CSS sticky + tek rAF.
- * iOS/zayıf cihaz: seek gecikmesi ölçülür, eşik aşılırsa otomatik döngüye düşülür. İlerleme `--hero-progress` olarak
- * bölüme yazılır (kopya solması + ilerleme çizgisi CSS'te).
+ * iOS/zayıf cihaz: seek gecikmesi ölçülür, eşik aşılırsa otomatik döngüye düşülür. Bölümün yüksekliği CSS'te sabittir
+ * (moda göre değişmez) → JS gelince alttaki içerik kaymaz.
  */
-export function HeroVideo({ desktop, mobile, posterAlt }: Props) {
+export function HeroVideo({ desktopSrc, mobileSrc, desktopPoster, mobilePoster }: Props) {
   const videoRef = useRef<HTMLVideoElement>(null);
   const wrapRef = useRef<HTMLDivElement>(null);
   const [mode, setMode] = useState<Mode>('poster');
@@ -37,9 +30,8 @@ export function HeroVideo({ desktop, mobile, posterAlt }: Props) {
   const [scrubSrc, setScrubSrc] = useState<string | null>(null);
 
   // Tablet ve üstü: -g 1 yatay kaynak; telefon: -g 1 dikey kırpılmış yüksek çözünürlüklü kaynak
-  const source = (wide ? desktop : mobile) ?? desktop ?? mobile;
-  const poster = source?.poster ?? desktop?.poster ?? mobile?.poster ?? null;
-  const sourceUrl = source?.src ?? null;
+  const sourceUrl = (wide ? desktopSrc : mobileSrc) ?? desktopSrc ?? mobileSrc;
+  const poster = mobilePoster ?? desktopPoster;
 
   useEffect(() => {
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -63,37 +55,31 @@ export function HeroVideo({ desktop, mobile, posterAlt }: Props) {
     };
   }, []);
 
-  // Yükleyiciye ilerleme bildirimi (SiteLoader %70'ini buradan alır). Video yoksa/oynatılmayacaksa hemen 1.
-  const emit = (value: number) => window.dispatchEvent(new CustomEvent(HERO_PROGRESS_EVENT, { detail: value }));
+  // Metin ekrandan uzunsa (telefon) önce sonuna kadar kayar, sonra sabitlenir → yol kartları görünmeden kalmaz
+  useEffect(() => {
+    const section = wrapRef.current?.closest<HTMLElement>('.hero');
+    const copy = section?.querySelector<HTMLElement>('.home-hero-grid');
+    if (!section || !copy) return;
+    const observer = new ResizeObserver(() => section.style.setProperty('--hero-copy-h', `${copy.offsetHeight}px`));
+    observer.observe(copy);
+    return () => observer.disconnect();
+  }, []);
 
   // Scrub: video TAMAMEN indirilir (blob) → her `currentTime` atlaması bellekten çözülür, ağ beklemez; kare atlamaz.
-  // İndirme akışla okunur → gerçek yüzde. Başarısız olursa (CORS/ağ) doğrudan adrese düşülür; site yine çalışır.
+  // Başarısız olursa (CORS/ağ) doğrudan adrese düşülür; site yine çalışır.
   useEffect(() => {
-    if (!decided) return;
-    if (mode !== 'scrub' || !sourceUrl) {
-      if (mode === 'poster' || !sourceUrl) emit(1);
-      return;
-    }
+    if (!decided || mode !== 'scrub' || !sourceUrl) return;
     const controller = new AbortController();
     let objectUrl: string | null = null;
     setScrubSrc(null);
     setReady(false);
     (async () => {
       try {
-        const res = await fetch(sourceUrl, { signal: controller.signal });
-        if (!res.ok || !res.body) throw new Error(String(res.status));
-        const total = Number(res.headers.get('content-length')) || 0;
-        const reader = res.body.getReader();
-        const chunks: BlobPart[] = [];
-        let loaded = 0;
-        for (;;) {
-          const { done, value } = await reader.read();
-          if (done) break;
-          chunks.push(value);
-          loaded += value.byteLength;
-          if (total > 0) emit(Math.min(0.97, loaded / total));
-        }
-        objectUrl = URL.createObjectURL(new Blob(chunks, { type: 'video/mp4' }));
+        const res = await fetch(sourceUrl, { signal: controller.signal, priority: 'low' });
+        if (!res.ok) throw new Error(String(res.status));
+        const blob = await res.blob();
+        if (controller.signal.aborted) return;
+        objectUrl = URL.createObjectURL(blob);
         setScrubSrc(objectUrl);
       } catch {
         if (!controller.signal.aborted) setScrubSrc(sourceUrl);
@@ -115,9 +101,7 @@ export function HeroVideo({ desktop, mobile, posterAlt }: Props) {
     const video = videoRef.current;
     const wrap = wrapRef.current;
     if (!video || !wrap || mode === 'poster') return;
-    const section = wrap.closest<HTMLElement>('.hero');
     if (mode === 'loop') {
-      section?.style.removeProperty('--hero-progress');
       video.loop = true;
       void video.play().catch(() => setMode('poster'));
       return;
@@ -151,7 +135,6 @@ export function HeroVideo({ desktop, mobile, posterAlt }: Props) {
     const tick = () => {
       current += (target - current) * 0.14;
       if (Math.abs(target - current) < 0.0005) current = target;
-      section?.style.setProperty('--hero-progress', current.toFixed(4));
       const d = video.duration;
       if (Number.isFinite(d) && d > 0 && !video.seeking) {
         // Son kareye tam oturmasın (bazı tarayıcılar `ended` durumunda siyah kare verir)
@@ -178,25 +161,25 @@ export function HeroVideo({ desktop, mobile, posterAlt }: Props) {
 
 
   return (
-    <div ref={wrapRef} className={mode === 'scrub' ? 'hero-scrub' : 'hero-static'}>
+    <div ref={wrapRef} className="hero-scrub" aria-hidden="true">
       <div className="hero-stage">
         {poster ? (
-          // eslint-disable-next-line @next/next/no-img-element -- Storage WebP, LCP adayı; fetchPriority high
-          <img src={poster} alt={posterAlt} width={source?.posterWidth ?? undefined} height={source?.posterHeight ?? undefined} fetchPriority="high" decoding="async" className={`hero-media ${ready ? 'hero-media-hidden' : ''}`} />
+          <picture>
+            {desktopPoster ? <source srcSet={desktopPoster} media="(min-width: 768px)" /> : null}
+            { }
+            <img src={poster} alt="" fetchPriority="high" decoding="async" className={`hero-media ${ready ? 'hero-media-hidden' : ''}`} />
+          </picture>
         ) : null}
-        {mode !== 'poster' && source && (mode === 'loop' || scrubSrc) ? (
+        {mode !== 'poster' && sourceUrl && (mode === 'loop' || scrubSrc) ? (
           <video
-            key={mode === 'scrub' ? scrubSrc : source.src}
+            key={mode === 'scrub' ? scrubSrc : sourceUrl}
             ref={videoRef}
-            src={mode === 'scrub' ? (scrubSrc ?? undefined) : source.src}
+            src={mode === 'scrub' ? (scrubSrc ?? undefined) : sourceUrl}
             muted
             playsInline
             preload="auto"
-            aria-hidden="true"
-            onLoadedData={() => {
-              setReady(true);
-              emit(1);
-            }}
+            tabIndex={-1}
+            onLoadedData={() => setReady(true)}
             onError={() => {
               setReady(false);
               // Bellekteki (blob) kopya okunamadıysa doğrudan adrese düş; o da olmazsa poster kalır (boş/siyah sahne yok)
@@ -205,7 +188,6 @@ export function HeroVideo({ desktop, mobile, posterAlt }: Props) {
                 return;
               }
               setMode('poster');
-              emit(1);
             }}
             className={`hero-media ${ready ? '' : 'hero-media-hidden'}`}
           />
