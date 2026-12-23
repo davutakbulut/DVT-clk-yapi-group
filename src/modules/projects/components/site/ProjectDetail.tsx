@@ -128,7 +128,7 @@ export async function ProjectDetail({ project, locale, related, prev, next, extr
           <h2 id="project-related" className="text-[length:var(--fs-h3)]">
             {t('related')}
           </h2>
-          <ul className="card-grid">
+          <ul className="proj-grid">
             {related.map((p) => (
               <li key={p.id}>
                 <ProjectCard project={p} locale={locale} supabaseUrl={url} />

@@ -29,7 +29,7 @@ export async function ProjectsSection({ locale, index = '03', title, cta }: { re
           {t('all')}
         </Button>
       </div>
-      <ul className="card-grid">
+      <ul className="proj-grid">
         {items.map((project) => (
           <li key={project.id}>
             <ProjectCard project={project} locale={locale} supabaseUrl={env.ok ? env.data.url : null} />

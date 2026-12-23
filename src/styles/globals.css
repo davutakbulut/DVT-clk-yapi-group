@@ -2643,7 +2643,7 @@
   .engine-hint-touch { display: none; }
   @media (pointer: coarse) { .engine-hint-mouse { display: none; } .engine-hint-touch { display: inline; } }
   @media (max-width: 1023px) {
-    .engine-chip { top: calc(var(--space-3) + 44px); left: var(--space-3); max-width: calc(100% - 24px); }
+    .engine-chip { display: none; } /* aynı özet üst bantta (.configurator-summary); iki satıra kayınca üst üste biniyordu */
     .engine-viewbar { top: auto; bottom: calc(var(--space-3) + 52px); right: var(--space-3); left: var(--space-3); justify-content: space-between; }
     .engine-viewbar button { flex: 1; min-width: 0; padding: 8px 2px; font-size: 11.5px; }
     .engine-hint { display: none; }
