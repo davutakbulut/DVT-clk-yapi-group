@@ -14,7 +14,8 @@ test.describe('site yükleyicisi', () => {
     await expect(loader).toBeVisible();
     // içerik katmanın altında render edilmiş (SSR): h1 DOM'da
     await expect(page.locator('h1')).toHaveCount(1);
-    await expect(loader).toHaveCount(0, { timeout: 12000 });
+    // video beklenmez: ana sayfada perde her zaman üst sınıra (eskiden 7 sn) takılıyordu
+    await expect(loader).toBeHidden({ timeout: 4500 });
     await expect(page.locator('html')).not.toHaveClass(/clk-loading/);
     expect(await page.evaluate(() => sessionStorage.getItem('clk:loaded'))).toBe('1');
     // kaydırma kilidi kalktı

@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import { HERO_PROGRESS_EVENT, LOADER_SESSION_KEY } from './siteLoaderShared';
+import { LOADER_SESSION_KEY } from './siteLoaderShared';
 
 interface Props {
   readonly label: string;
@@ -9,17 +9,17 @@ interface Props {
 }
 
 
-const MIN_VISIBLE_MS = 1400; // kurulum animasyonu okunabilsin
-const MAX_VISIBLE_MS = 7000; // ağ ne olursa olsun içerik en geç burada açılır
+const MIN_VISIBLE_MS = 700; // kurulum animasyonu okunabilsin
+const MAX_VISIBLE_MS = 2500; // ağ ne olursa olsun içerik en geç burada açılır
 
 /**
  * İlk giriş yükleyicisi: çelik çerçeve GERÇEK yükleme ilerledikçe kurulur (kolonlar yükselir → makaslar mahyada buluşur →
- * aşıklar → çaprazlar → bulonlar). İlerleme = hero videosunun indirilmesi (%70) + sayfanın `load` olayı ve fontlar (%30).
+ * aşıklar → çaprazlar → bulonlar). İlerleme = sayfanın `load` olayı (%70) + fontlar (%30). Hero videosu BEKLENMEZ: posteri hemen görünür, video arkadan gelir.
  *
  * Güvenlik ağları (loader içeriği ASLA kalıcı örtmemeli):
  *  · Katman CSS'te varsayılan GİZLİ; yalnız gövde başındaki satır içi betik `html.clk-loading` eklerse görünür → JS yoksa hiç çıkmaz.
  *  · Oturumda bir kez (sessionStorage). Otomasyon/botlarda (navigator.webdriver) çıkmaz → E2E, Lighthouse ve tarayıcılar etkilenmez.
- *  · 7 sn üst sınır burada; React hiç çalışmazsa CSS animasyonu 9. saniyede katmanı kendisi kaldırır.
+ *  · 2,5 sn üst sınır burada; React geç kalır ya da hiç çalışmazsa satır içi betik 4. saniyede katmanı ve kaydırma kilidini kaldırır.
  *  · Sayfa altta tam render edilir (SSR içeriği, başlık, bağlantılar DOM'da) — katman yalnız üstünü örter.
  */
 export function SiteLoader({ label, siteName }: Props) {
@@ -34,20 +34,15 @@ export function SiteLoader({ label, siteName }: Props) {
       return;
     }
     const started = performance.now();
-    let hero = 0;
     let page = document.readyState === 'complete' ? 1 : 0;
     let fonts = 0;
     let shown = 0;
     let frame = 0;
     let finished = false;
 
-    const onHero = (e: Event) => {
-      hero = Math.max(hero, Math.min(1, Number((e as CustomEvent<number>).detail) || 0));
-    };
     const onLoad = () => {
       page = 1;
     };
-    window.addEventListener(HERO_PROGRESS_EVENT, onHero);
     window.addEventListener('load', onLoad);
     // Fontlar AÇIKÇA istenir: `fonts.ready` o ana dek hiç font istenmediyse hemen çözülür ve yükleyici kapandıktan sonra
     // yazılar font değiştirirdi. Örnek metin Türkçe harf içerir → `latin-ext` alt kümesi de iner (K-72).
@@ -60,10 +55,6 @@ export function SiteLoader({ label, siteName }: Props) {
       .then(() => {
         fonts = 1;
       });
-    // Hero'su olmayan sayfa: video beklenmez
-    const noHeroTimer = window.setTimeout(() => {
-      if (!document.querySelector('.hero')) hero = 1;
-    }, 300);
 
     const finish = () => {
       if (finished) return;
@@ -83,12 +74,12 @@ export function SiteLoader({ label, siteName }: Props) {
 
     const tick = () => {
       const elapsed = performance.now() - started;
-      const target = hero * 0.7 + page * 0.2 + fonts * 0.1;
+      const target = page * 0.7 + fonts * 0.3;
       // Gerçek ilerleme hızlı bitse de kurulum en az MIN sürede oynar; yavaşsa zamanla %90'a kadar sızar (donmuş görünmez)
       const floor = Math.min(0.9, elapsed / MAX_VISIBLE_MS);
       const cap = Math.min(1, elapsed / MIN_VISIBLE_MS);
       const goal = Math.min(cap, Math.max(target, floor));
-      shown += (goal - shown) * 0.12;
+      shown += (goal - shown) * 0.25;
       if (goal - shown < 0.002) shown = goal;
       root.style.setProperty('--p', shown.toFixed(4));
       const pct = root.querySelector('[data-loader-pct]');
@@ -103,8 +94,6 @@ export function SiteLoader({ label, siteName }: Props) {
 
     return () => {
       cancelAnimationFrame(frame);
-      window.clearTimeout(noHeroTimer);
-      window.removeEventListener(HERO_PROGRESS_EVENT, onHero);
       window.removeEventListener('load', onLoad);
     };
   }, []);

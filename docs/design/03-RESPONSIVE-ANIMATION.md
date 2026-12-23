@@ -94,7 +94,7 @@ JavaScript yüklendiğinde `<html>`'e `.js-ready` eklenir. **Bu olmadan:** JS ha
 
 ## İlk Açılış — Yükleyici (K-74, 2026-09-18'de değişti)
 
-Ürün sahibi kararıyla ilk girişte çelik çerçevenin kurulduğu bir yükleyici gösterilir (`src/ui/SiteLoader.tsx`). Aşağıdaki "loader yok" gerekçesinin bedelini sınırlamak için: katman içeriğin ÜSTÜNDEDİR (sayfa altta tam render edilir), oturumda bir kez çıkar, JS yoksa hiç görünmez, otomasyon/botlarda kapalıdır, en fazla 7 sn sürer (CSS emniyeti 9 sn). Hero videosu scrub için tamamen indirilir (blob) ve ilerlemesi yükleyiciyi sürer.
+Ürün sahibi kararıyla ilk girişte çelik çerçevenin kurulduğu bir yükleyici gösterilir (`src/ui/SiteLoader.tsx`). Aşağıdaki "loader yok" gerekçesinin bedelini sınırlamak için: katman içeriğin ÜSTÜNDEDİR (sayfa altta tam render edilir), oturumda bir kez çıkar, JS yoksa hiç görünmez, otomasyon/botlarda kapalıdır, en fazla 2,5 sn sürer (satır içi betik emniyeti 4 sn). Hero videosu beklenmez (2026-12-23, K-74 güncellemesi): poster hemen görünür, video arkadan gelir.
 
 ## (Önceki karar) İlk Açılış — Loader Yok
 
