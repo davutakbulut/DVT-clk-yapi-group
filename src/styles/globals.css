@@ -2696,7 +2696,13 @@
 @layer components {
   .home-hero { background: var(--navy-dark) linear-gradient(rgb(149 187 224 / 0.1) 1px, transparent 1px), linear-gradient(90deg, rgb(149 187 224 / 0.1) 1px, transparent 1px); background-size: 40px 40px; }
   /* Kaydırmalı video: sahne ve metin aynı hücrede, ikisi de sticky. Metin ekrandan uzunsa top negatif olur (--hero-copy-h, HeroVideo ölçer). */
-  .home-hero .hero-stage::after { background: linear-gradient(180deg, rgb(24 36 51 / 0.78), rgb(24 36 51 / 0.92)); }
+  /* Perde: video görünsün diye açık (metin altında 0.66, sağda 0.4; üstte menü için koyulaşır). Okunurluk yazı rengiyle korunur:
+     bu koyulukta gri-mavi küçük yazı en parlak karede 4,5:1'in altına iner → metin sütununda ikincil yazı ve vurgu beyaz, kart zemini koyu. */
+  .home-hero .hero-stage::after { background: linear-gradient(180deg, rgb(24 36 51 / 0.6), transparent 180px), rgb(24 36 51 / 0.66); }
+  @media (min-width: 1024px) { .home-hero .hero-stage::after { background: linear-gradient(180deg, rgb(24 36 51 / 0.6), transparent 180px), linear-gradient(90deg, rgb(24 36 51 / 0.66) 54%, rgb(24 36 51 / 0.4) 80%); } }
+  .hero-scrub + .home-hero-grid .home-hero-copy { --color-text-inverse-muted: var(--color-text-inverse); --color-accent-on-dark: var(--color-text-inverse); }
+  .hero-scrub + .home-hero-grid .home-hero-note a { text-decoration: underline; text-underline-offset: 4px; }
+  .hero-scrub + .home-hero-grid .home-path:not(:hover) { background: rgb(24 36 51 / 0.82); }
   .home-hero > .hero-scrub + .home-hero-grid { grid-area: 1 / 1; align-self: start; align-content: center; min-height: 100dvh; position: sticky; top: min(0px, calc(100dvh - var(--hero-copy-h, 0px))); }
   @media (prefers-reduced-motion: reduce) { .home-hero > .hero-scrub { position: absolute; inset: 0; min-height: 0; } }
   .home-hero-grid { position: relative; z-index: 1; display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: var(--space-12); align-items: center; padding-top: calc(var(--header-h) + var(--space-12)); padding-bottom: var(--space-24); }
