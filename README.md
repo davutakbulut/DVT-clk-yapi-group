@@ -7,7 +7,7 @@
 [![CI](https://github.com/davutakbulut/DVT-clk-yapi-group/actions/workflows/ci.yml/badge.svg)](https://github.com/davutakbulut/DVT-clk-yapi-group/actions/workflows/ci.yml)
 ![Next.js 15](https://img.shields.io/badge/Next.js-15-000?logo=nextdotjs)
 ![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178c6?logo=typescript&logoColor=fff)
-![Supabase](https://img.shields.io/badge/Supabase-Postgres%20%2B%20RLS-3ecf8e?logo=supabase&logoColor=fff)
+![MariaDB](https://img.shields.io/badge/MariaDB-11.8-003545?logo=mariadb&logoColor=fff)
 ![Tailwind v4](https://img.shields.io/badge/Tailwind-v4-06b6d4?logo=tailwindcss&logoColor=fff)
 ![Lisans](https://img.shields.io/badge/lisans-özel%20(proprietary)-lightgrey)
 
@@ -24,6 +24,8 @@
 - [Teknoloji](#teknoloji)
 - [Mimari](#mimari)
 - [Hızlı başlangıç](#hızlı-başlangıç)
+- [Ortam değişkenleri](#ortam-değişkenleri)
+- [Yapay zeka araçları için erişim](#yapay-zeka-araçları-için-erişim)
 - [Komutlar](#komutlar)
 - [Test ve kalite](#test-ve-kalite)
 - [Veritabanı](#veritabanı)
@@ -73,14 +75,15 @@
 |---|---|
 | Çatı | **Next.js 15** (App Router, RSC, Server Actions) · **TypeScript** (strict) |
 | Stil | **Tailwind CSS v4** (cascade layers) · tasarım token'ları · ön yüz / admin stil izolasyonu |
-| Veritabanı | **Supabase** — Postgres (83 tablo, tamamı RLS), Auth, Storage; 51 migration |
+| Veritabanı | **MariaDB 11.8** (cPanel, 91 tablo) — `mysql2`, PostgREST uyumlu sorgu katmanı (`core/db`) |
+| Giriş ve dosyalar | Kendi oturum sistemimiz (scrypt, httpOnly çerez) · dosyalar hosting diskinde |
 | Çok dillilik | **next-intl** — Türkçe birincil, İngilizce; çevrili URL'ler (`/tr/urunler` ↔ `/en/products`) |
 | 3B | **React Three Fiber** + drei (yalnız konfigüratör ve ürün sayfası "3B" düğmesinde, tıklanınca yüklenir) |
 | Animasyon | GSAP + ScrollTrigger · Lenis · Motion |
 | Admin UI | shadcn/ui · TanStack Table · Recharts · Tiptap |
-| Mail | Resend (birincil) + SMTP (yedek), kuyruklu ve yeniden denemeli |
-| Test | Vitest · **PGlite** (Docker'sız migration + RLS testleri) · Playwright + axe (3 kırılım) |
-| Hosting | cPanel / Passenger (Node 22) — Vercel ile de uyumlu |
+| Mail | cPanel SMTP ya da Resend, kuyruklu ve yeniden denemeli |
+| Test | Vitest · MariaDB bütünleşik testleri (ayrı test veritabanı) · Playwright + axe (3 kırılım) |
+| Hosting | cPanel / Passenger (Node 22) |
 
 ## Mimari
 
@@ -90,34 +93,65 @@ src/
 │   ├── [locale]/   Ön yüz: (marketing) · (configurator)
 │   ├── admin/      Yönetim paneli (İngilizce URL, Türkçe başlık)
 │   └── api/        Route handler'lar (arama, hesap dışa aktarım, cron, feed'ler…)
-├── modules/        31 alan modülü — account · products · configurator · leads · search · sales · finance …
-│   └── <modül>/    domain/ (saf kurallar) · data/ (Supabase, RLS) · components/{site,admin} · index.ts · server.ts · actions.ts
+├── modules/        36 alan modülü — account · products · configurator · leads · search · sales · finance …
+│   └── <modül>/    domain/ (saf kurallar) · data/ (veri erişimi) · components/{site,admin} · index.ts · server.ts · actions.ts · admin.ts · pages.ts
 ├── core/           auth · db · errors (Result<T,E>, ModuleBoundary) · observability · jobs
 ├── i18n/           routing (çevrili pathnames), navigation
 ├── ui/             Ön yüz atomik bileşenler
 └── styles/         Token'lar, tema, globals (cascade layers)
-supabase/           migrations/ (0001–0051) · tests/ (PGlite, 31 dosya)
-e2e/                Playwright (42 spec)
-docs/               Kararlar (K-1…K-103), mimari, veritabanı, tasarım, modül spec'leri, süreçler
+db/migrations/      MariaDB göçleri (geçerli olan)
+supabase/           Eski PostgreSQL göçleri ve testleri (arşiv, K-116)
+e2e/                Playwright (45 spec)
+docs/               Kararlar (K-1…K-118), mimari, veritabanı, tasarım, modül spec'leri, süreçler
 ```
 
-**Modül sınırları ESLint ile zorlanır:** `app → modules → core`; modüller birbirine yalnız `index.ts` / `server.ts` / `actions.ts` üzerinden erişir, derin import derlemede hata verir.
+**Modül sınırları ESLint ile zorlanır:** `app → modules → core`; modüller birbirine yalnız `index.ts` / `server.ts` / `actions.ts` / `admin.ts` / `pages.ts` üzerinden erişir, derin import derlemede hata verir.
 **Hata izolasyonu:** beklenen hatalar `Result<T, E>` ile döner; her bölüm `<ModuleBoundary>` içindedir — verisi gelmeyen bölüm sessizce render edilmez, sayfa çökmez.
-**Yetkilendirme üç katman:** middleware (deneyim) → sunucu bileşeni rol kontrolü (kapı) → **RLS (gerçek sınır)**.
+**Yetkilendirme üç katman:** middleware (deneyim) → sunucu bileşeni rol kontrolü (kapı) → **`core/db` tablo erişim kuralları (gerçek sınır)**. MariaDB'de RLS yoktur; kurallar uygulama katmanındadır (K-116).
 
 ## Hızlı başlangıç
 
 ```bash
-git clone https://github.com/davutakbulut/DVT-clk-yapi-group.git
+git clone -b feat/faz-02-database https://github.com/davutakbulut/DVT-clk-yapi-group.git
 cd DVT-clk-yapi-group
 npm install
-cp .env.example .env.local     # değerleri doldurun (Supabase'siz de açılır: bölümler sessizce boş kalır)
+# kökte .env.local oluşturun (aşağıdaki tablo)
 npm run dev
 ```
 
+Güncel geliştirme dalı `feat/faz-02-database`; `main` geridedir.
+
 Ön yüz: `http://localhost:3000/tr` · Panel: `http://localhost:3000/admin`
 
-Yerel Docker **yok** (K-47): şema PGlite testleriyle doğrulanır, migration'lar `npm run db:push` ile bağlı Supabase projesine uygulanır (hedef izin listesinden doğrulanır).
+Yerel Docker **yok** (K-47): uzak MariaDB'ye bağlanılır. `MYSQL_URL` hangi veritabanını gösteriyorsa geliştirme sunucusu ve testler **oraya yazar**; geliştirmede test veritabanını kullanın.
+
+## Ortam değişkenleri
+
+`.env.local` commit edilmez. (`.env.example` henüz eski Supabase değişkenlerini içerir; geçerli liste budur.)
+
+| Değişken | Ne için |
+|---|---|
+| `NEXT_PUBLIC_SITE_URL` | Yerelde `http://localhost:3000` |
+| `MYSQL_URL` | Uygulama ve betiklerin veritabanı: `mysql://KULLANICI:SIFRE@SUNUCU:3306/VERITABANI` |
+| `MYSQL_TEST_URL` | Test veritabanı (aynı biçim) |
+| `NEXT_PUBLIC_MEDIA_URL`, `FILES_ORIGIN` | Medya ve dosya adresi: `https://clkyapigroup.com/media`, `https://clkyapigroup.com` |
+| `STORAGE_DRIVER` | Yerelde `cpanel`: panelden yüklenen dosya cPanel API ile **canlı sunucuya** yazılır |
+| `CPANEL_HOST`, `CPANEL_USER`, `CPANEL_TOKEN`, `LIVE_URL` | Dağıtım ve yerelden dosya yükleme |
+| `FILE_URL_SECRET`, `RPC_GATE_SECRET` | Dosya bağlantısı imzası ve yazma kapısı; sunucudakiyle aynı değer |
+| `TRUSTED_PROXY_HOPS` | `1` |
+| `E2E_ADMIN_EMAIL`, `E2E_ADMIN_PASSWORD` | Panel E2E testleri |
+
+Canlı sunucunun sırları (`CRON_SECRET`, `SMTP_*`…) sunucudaki `~/clk-site/secrets.env` dosyasındadır.
+
+## Yapay zeka araçları için erişim
+
+Ajan önce [AGENTS.md](AGENTS.md) dosyasını okur (Claude için [CLAUDE.md](CLAUDE.md)). Site sahibi şunları hazırlar:
+
+1. **Yalnız içerik işi:** panel hesabı yeterlidir, aşağıdakiler gerekmez.
+2. **Kod:** depoya yazma erişimi (GitHub → Settings → Collaborators).
+3. **Veritabanı:** cPanel → *MySQL Databases* → araç başına ayrı kullanıcı. Yalnız okuyacaksa sadece `SELECT` yetkisi. cPanel → *Remote MySQL* → aracın çalıştığı bilgisayarın IP adresi.
+4. **Dağıtım:** cPanel → *Manage API Tokens* → araç başına ayrı, bitiş tarihli anahtar. Bu anahtar hosting hesabının **tamamına** erişir.
+5. Değerler yalnız o bilgisayardaki `.env.local` dosyasına yazılır; sohbete, depoya yazılmaz. İş bitince anahtar, kullanıcı ve IP izni silinir.
 
 ## Komutlar
 
@@ -126,33 +160,35 @@ Yerel Docker **yok** (K-47): şema PGlite testleriyle doğrulanır, migration'la
 | `npm run dev` | Geliştirme sunucusu |
 | `npm run check` | **PR öncesi hepsi:** lint · typecheck · test · circular · statik veri taraması · build |
 | `npm run test` | Vitest birim testleri (`src/**/__tests__/`) |
-| `npm run test:db` | PGlite üzerinde migration + RLS + RPC testleri (~5 sn, Docker'sız) |
+| `npm run test:db` | Arşivdeki PostgreSQL göçlerinin PGlite testleri (canlı şemayı sınamaz) |
 | `npm run test:e2e` | Playwright + axe — üretim derlemesine karşı, mobil / tablet / masaüstü |
 | `npm run scan:static` | "Sıfır statik veri" kuralı taraması |
 | `npm run circular` | Döngüsel bağımlılık denetimi (madge) |
-| `npm run db:push` · `db:types` · `db:report` | Migration uygula · tip üret · şema gezgini HTML |
-| `npm run media:migrate` · `media:report` | `assets/` → WebP → Storage · medya galerisi |
-| `npm run backup:export` · `backup:drill` | Yedek dışa aktarım · geri yükleme tatbikatı |
+| `node --env-file=.env.local scripts/mysql/migrate.mjs` | Bekleyen MariaDB göçlerini `MYSQL_URL` veritabanına uygular |
 | `bash scripts/cpanel-deploy.sh` | Paketle + cPanel'e yükle + Passenger yeniden başlat (önceki derlemenin statik parçaları korunur) |
+
+> `db:push`, `db:status`, `db:types` Supabase döneminden kalmadır; kullanmayın.
 
 ## Test ve kalite
 
 - **CI** (`.github/workflows/ci.yml`): lint · typecheck · Vitest · circular · statik veri taraması · build · `npm audit` (üretim bağımlılıkları) · Playwright + axe (3 kırılım).
-- **Veritabanı testleri** gerçek migration dosyalarını PGlite'a uygular; RLS her rolle (anon, member, sales, admin…) ve "başkasının kaydını göremez" senaryolarıyla test edilir.
+- **Veritabanı testleri** (`src/core/db/mysql/__tests__/*.int.test.ts`) yalnız `MYSQL_URL` ile `MYSQL_TEST_URL` aynıyken çalışır; canlı veritabanında kendini atlar.
+- **E2E `MYSQL_URL` veritabanına yazar.** Test veritabanıyla: `set -a; . ./.env.local; set +a; MYSQL_URL="$MYSQL_TEST_URL" npm run test:e2e`
 - **E2E** kritik akışlar: teklif → admin cevap, sepet, konfigüratör kaydet/paylaş/yazdır, ürün seçici, arama, hesabım (talep → revizyon isteği → admin rozeti), mobil yatay taşma denetimi, erişilebilirlik.
-- **Bitti tanımı** her fazda: build/lint/typecheck temiz · ön yüz ↔ admin karşılık matrisi · 3 kırılımda gözle kontrol · klavye gezinme · axe · RLS yetkisiz rolle · Lighthouse eşik üstü.
+- **Bitti tanımı** her fazda: build/lint/typecheck temiz · ön yüz ↔ admin karşılık matrisi · 3 kırılımda gözle kontrol · klavye gezinme · axe · yetkisiz rol testi · Lighthouse eşik üstü.
 
 ## Veritabanı
 
-- 83 tablo + 4 görünüm, hepsi RLS'li; sözleşmeler (`updated_at`, slug kısıtı, yayın durumu) `app_private` prosedürleriyle tek satırda uygulanır → unutulamaz.
+- 91 tablo; şema `db/migrations/0001_schema.sql`, uygulananlar `schema_migrations` tablosunda. Her değişiklik yeni numaralı dosyadır; önce test, sonra canlı veritabanı.
+- Tablo başına okuma/yazma kuralları `src/core/db/mysql/access.generated.ts` içinde; servis katmanı ayrıca açık yetki kontrolü yapar.
 - İçerik JSONB çok dilli: `{"tr": "...", "en": "..."}`; `published_locales` içinde `en` yoksa İngilizce sitede 404.
 - Türkçe slug tuzağı: `toLowerCase()` yasak, açık harf çevrim tablosu + `CHECK` kısıtı.
-- Kritik iş mantığı RPC'lerde (`submit_lead`, `search_site`, `customer_lead_message`, `delete_my_account` …) — security definer, açık yetki kontrolü.
-- Bkz. [docs/database/](docs/database/) ve `npm run db:report`.
+- Kritik iş mantığı RPC'lerde (`submit_lead`, `search_site`, `customer_lead_message`, `delete_my_account` …) — `src/core/db/mysql/rpc/` altında TypeScript, açık yetki kontrolü.
+- [docs/database/](docs/database/) çoğunlukla PostgreSQL dönemini anlatır; geçiş kararı K-116.
 
 ## Dağıtım
 
-Canlı site cPanel (CloudLinux Node.js / Passenger) üzerinde çalışır; veritabanı ve dosyalar Supabase'de. Paket bilgisayarda derlenir, zip olarak yüklenir, sırlar sunucuda `secrets.env` içinde tutulur. Ayrıntı: [docs/processes/06-DEPLOY-CPANEL.md](docs/processes/06-DEPLOY-CPANEL.md). Proje Vercel'e de olduğu gibi dağıtılabilir (`vercel.json`).
+Canlı site cPanel (CloudLinux Node.js / Passenger) üzerinde çalışır; veritabanı (MariaDB) ve dosyalar aynı hosting'dedir. `bash scripts/cpanel-deploy.sh` canlı kodun tamamını yerel kodla değiştirir (önce `git pull`), göçleri uygulamaz. Paket bilgisayarda derlenir, zip olarak yüklenir, sırlar sunucuda `secrets.env` içinde tutulur. Ayrıntı: [docs/processes/06-DEPLOY-CPANEL.md](docs/processes/06-DEPLOY-CPANEL.md).
 
 ## Dokümantasyon
 
@@ -161,7 +197,7 @@ Canlı site cPanel (CloudLinux Node.js / Passenger) üzerinde çalışır; verit
 | Konu | Yer |
 |---|---|
 | Proje özeti ve terim sözlüğü | [docs/01-PROJECT-OVERVIEW.md](docs/01-PROJECT-OVERVIEW.md) |
-| Kararlar ve gerekçeleri (K-1 … K-103) | [docs/02-DECISIONS.md](docs/02-DECISIONS.md) |
+| Kararlar ve gerekçeleri (K-1 … K-118) | [docs/02-DECISIONS.md](docs/02-DECISIONS.md) |
 | Mimari · routing/i18n · hata izolasyonu · performans · kod standartları | [docs/architecture/](docs/architecture/) |
 | Şema · RLS/yetki · migration akışı | [docs/database/](docs/database/) |
 | Tasarım sistemi · stil izolasyonu · responsive/animasyon · tasarım kuralları | [docs/design/](docs/design/) |
@@ -170,7 +206,7 @@ Canlı site cPanel (CloudLinux Node.js / Passenger) üzerinde çalışır; verit
 | Güncel durum ve fazlar | [docs/ROADMAP.md](docs/ROADMAP.md) |
 | Değişiklik geçmişi | [docs/CHANGELOG.md](docs/CHANGELOG.md) |
 | Katkı kuralları | [docs/CONTRIBUTING.md](docs/CONTRIBUTING.md) |
-| AI oturumları için bağlayıcı kurallar | [CLAUDE.md](CLAUDE.md) |
+| AI oturumları için bağlayıcı kurallar | [AGENTS.md](AGENTS.md) · [CLAUDE.md](CLAUDE.md) |
 
 ## Temel kurallar
 
@@ -179,7 +215,7 @@ Canlı site cPanel (CloudLinux Node.js / Passenger) üzerinde çalışır; verit
 3. **`main` her zaman dağıtılabilir** — yarım iş merge edilmez.
 4. **Her faz dikey dilim** — bir özelliğin ön yüzü ve admin karşılığı aynı fazda biter.
 5. **Uydurma içerik yok** — fiyat, müşteri yorumu, sertifika, proje bilgisi asla icat edilmez.
-6. **Gerçek anahtar repoya girmez** — depo herkese açıktır (K-45); `.env.example` yalnız yer tutucu içerir.
+6. **Gerçek anahtar repoya girmez** — depo herkese açıktır (K-45); sırlar `.env.local` ve sunucudaki `secrets.env` içindedir.
 
 ## Yol haritası
 
@@ -193,4 +229,4 @@ Tasarım ve geliştirme: **Davut Akbulut | Dijital Web Ajansı**
 
 ## English summary
 
-Bilingual (TR/EN) corporate website and back office for a steel construction company: product catalogue with section properties and click-to-load 3D views, six React Three Fiber configurators with quantity take-off, quote basket and lead pipeline, member area (quotes with revision requests, saved configurations, cross-device basket, profile/company details, security, GDPR/KVKK export and account deletion), site-wide search, SEO/AI-visibility tooling, and an admin panel covering content, CRM, sales & costs, withholding-tax invoicing, progress payments, reporting, behaviour analytics, heatmaps and error tracking. Built with Next.js 15, TypeScript, Tailwind v4, Supabase (Postgres + RLS) and next-intl; tested with Vitest, PGlite and Playwright + axe; deployed to cPanel/Passenger. Zero hard-coded content, enforced module boundaries, `Result`-based error isolation and three-layer authorization with RLS as the real boundary. See [docs/00-START-HERE.md](docs/00-START-HERE.md).
+Bilingual (TR/EN) corporate website and back office for a steel construction company: product catalogue with section properties and click-to-load 3D views, six React Three Fiber configurators with quantity take-off, quote basket and lead pipeline, member area (quotes with revision requests, saved configurations, cross-device basket, profile/company details, security, GDPR/KVKK export and account deletion), site-wide search, SEO/AI-visibility tooling, and an admin panel covering content, CRM, sales & costs, withholding-tax invoicing, progress payments, reporting, behaviour analytics, heatmaps and error tracking. Built with Next.js 15, TypeScript, Tailwind v4, MariaDB and next-intl; tested with Vitest and Playwright + axe; deployed to cPanel/Passenger. Zero hard-coded content, enforced module boundaries, `Result`-based error isolation and three-layer authorization with table access rules enforced in the data layer. See [docs/00-START-HERE.md](docs/00-START-HERE.md).
