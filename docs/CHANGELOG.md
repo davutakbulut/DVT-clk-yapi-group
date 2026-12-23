@@ -13,6 +13,7 @@ Format [Keep a Changelog](https://keepachangelog.com/tr/1.1.0/), sürümleme [Se
 - Ürünler, ürün kategorileri ve Hizmetler'deki konfigüratör bandı "yaklaşık maliyeti anında görün" diyordu (konfigüratör fiyat göstermiyor): metin migration 0009 ile düzeltildi; bant artık panelde düzenlenir (Ayarlar → Sayfa metinleri → Konfigüratör bandı; başlık boşsa gizlenir)
 - Proje ve hizmet ayrıntısındaki yan kutu dar görünüyordu: Hizmetler sayfasının 4 sütunlu süreç listesi aynı `.steps` sınıfını taşıyordu, kutuyu da 4 sütuna bölüyordu; kural `ol.steps`'e daraltıldı
 - Telefon taraması (canlı, 390 px, 16 sayfa; yatay taşma yok): ana sayfa ve proje ayrıntısındaki proje kartları 2 sütuna sıkışıyor, Yıl/Alan/Çelik/Süre değerleri yapışıyordu → Projeler sayfasıyla aynı `proj-grid` (telefonda 1 sütun). Konfigüratörde ölçü özeti iki kez yazılıp üst üste biniyordu → dar ekranda motorun özet kutusu gizlenir (aynı bilgi üst bantta)
+- İngilizce ürün adı/adres hataları (migration 0010, canlıda uygulandı): sunta "Hardboard" → "Particleboard", sürme yalıtım "Lift-on Insulation Materials" → "Liquid-Applied Waterproofing Materials", "Trapeziodal" ve "Cemen-Based" yazım hataları; boru profilin EN kısa açıklaması Türkçe kalmıştı, EN SEO açıklaması kapı/pencere kasasını anlatıyordu (64 ürün taslakla karşılaştırıldı, yalnız bu hatalıydı). Değişen 3 EN adresten eski adrese 308 yönlendirme
 
 ### SEO / GEO düzeltmeleri — 22 Aralık 2026
 - Site haritası 102 → 262 adres (ürünler, ürün kategorileri, konfigüratör); HTML site haritasına Ürünler ve Konfigüratör grupları
